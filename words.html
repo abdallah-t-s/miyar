@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عدّاد الكلمات العربي — عدّ الكلمات والفقرات ومدة القراءة | مِعيار</title>
+<meta name="description" content="ألصق نصك واحصل فورًا على عدد الكلمات والفقرات والجمل وعدد الكلمات الفريدة ومدة القراءة التقديرية. أداة عربية مجانية تعمل داخل المتصفح بلا حساب.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/words.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="عدّاد الكلمات العربي | مِعيار">
+<meta property="og:description" content="عدد الكلمات والفقرات والجمل ومدة القراءة، فورًا وداخل متصفحك.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/words.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="words.html" aria-current="page">الكلمات</a>
+      <a href="chars.html">الحروف</a>
+      <a href="cards.html">البطاقات</a>
+      <a href="planner.html">المذاكرة</a>
+      <a href="cite.html">المراجع</a>
+      <a href="units.html">الوحدات</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / عدّاد الكلمات</p>
+    <h1>عدّاد الكلمات</h1>
+    <p>ألصق نصك في الصندوق ليظهر العدد مباشرة وأنت تكتب. الحساب يجري داخل صفحتك، والنص لا يُرسل إلى أي خادم.</p>
+
+    <div class="panel">
+      <label for="text">النص</label>
+      <textarea id="text" placeholder="اكتب هنا أو ألصق نصك…" spellcheck="false"></textarea>
+      <div class="actions">
+        <button class="btn btn-soft" id="clear" type="button">تفريغ</button>
+        <button class="btn btn-soft" id="sample" type="button">تجربة بنص قصير</button>
+        <span class="hint" id="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="stats" id="stats">
+        <div class="stat"><b id="s-words">0</b><span>كلمة</span></div>
+        <div class="stat"><b id="s-chars">0</b><span>حرف</span></div>
+        <div class="stat"><b id="s-nospace">0</b><span>حرف بدون مسافات</span></div>
+        <div class="stat"><b id="s-sent">0</b><span>جملة</span></div>
+        <div class="stat"><b id="s-para">0</b><span>فقرة</span></div>
+        <div class="stat"><b id="s-lines">0</b><span>سطر غير فارغ</span></div>
+        <div class="stat"><b id="s-unique">0</b><span>كلمة فريدة</span></div>
+        <div class="stat"><b id="s-read">0</b><span>دقيقة قراءة</span></div>
+      </div>
+    </div>
+
+    <div class="panel" id="freq-panel" hidden>
+      <h2 style="font-size:1.15rem">أكثر الكلمات تكرارًا</h2>
+      <p class="hint" style="margin-top:-6px">تُستبعد كلمات الربط الشائعة (مثل: في، من، على، the، and) والكلمات من حرف واحد.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الكلمة</th><th>التكرار</th></tr></thead>
+          <tbody id="freq"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <section>
+      <h2>كيف تُحسب الأرقام؟</h2>
+      <ul>
+        <li><strong>الكلمة</strong> هي ما يفصله فراغ أو سطر جديد، بعد استبعاد علامات الترقيم الملتصقة بها وحدها.</li>
+        <li><strong>الجملة</strong> تُحسب عند كل نقطة أو علامة استفهام أو تعجب أو نقطة استفهام عربية (؟) أو علامة الحذف.</li>
+        <li><strong>الفقرة</strong> هي مجموعة أسطر يفصلها سطر فارغ.</li>
+        <li><strong>مدة القراءة</strong> تقدير بمعدل 200 كلمة في الدقيقة، وهي سرعة متوسطة للقراءة الهادئة.</li>
+      </ul>
+      <div class="note">حدود الأداة: العدّاد لا يفهم المعنى، لذلك قد تُحسب أسماء مركّبة ككلمتين، وقد تختلف النتيجة قليلًا عن عدّادات برامج أخرى لأن كل برنامج يعرّف «الكلمة» بطريقته. الأرقام هنا معلنة القواعد أعلاه، وهي ثابتة على أي جهاز.</div>
+    </section>
+
+    <section>
+      <h2>متى تحتاج عدّاد الكلمات؟</h2>
+      <p>عند كتابة بحث جامعي بحد أقصى للكلمات، أو مقال لموقع، أو وصف لمنتج، أو نص قصير لمنصة اجتماعية. معرفة العدد أثناء الكتابة تمنعك من الحذف المفاجئ في النهاية، ومدة القراءة تساعدك على تقدير طول ما تكتبه قبل النشر.</p>
+      <p>لمعرفة عدد الحروف بتفصيل أدق، استخدم <a href="chars.html">عدّاد الحروف</a>. ولمنظمة مذاكرة مبنية على وقتك، جرّب <a href="planner.html">منظم المذاكرة</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div>
+      <strong style="color:#fff">مِعيار | MIYAR</strong>
+      <p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح. النص الذي تكتبه لا يغادر جهازك.</p>
+    </div>
+    <div>
+      <p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p>
+    </div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var text = document.getElementById('text');
+  var status = document.getElementById('status');
+  var sample = 'مِعيار منصة عربية تجمع الأدوات العملية والمعرفة المنظمة. هذا النص مثال قصير لتجربة العدّاد: عدّ الكلمات، ثم عدّ الحروف، ثم اقرأ مدة القراءة.';
+  function render(){
+    var r = MIYAR.countText(text.value);
+    document.getElementById('s-words').textContent = r.words.toLocaleString('ar-EG');
+    document.getElementById('s-chars').textContent = r.chars.toLocaleString('ar-EG');
+    document.getElementById('s-nospace').textContent = r.charsNoSpaces.toLocaleString('ar-EG');
+    document.getElementById('s-sent').textContent = r.sentences.toLocaleString('ar-EG');
+    document.getElementById('s-para').textContent = r.paragraphs.toLocaleString('ar-EG');
+    document.getElementById('s-lines').textContent = r.lines.toLocaleString('ar-EG');
+    document.getElementById('s-unique').textContent = r.uniqueWords.toLocaleString('ar-EG');
+    document.getElementById('s-read').textContent = r.readingMinutes.toLocaleString('ar-EG');
+    var panel = document.getElementById('freq-panel');
+    var body = document.getElementById('freq');
+    if (r.topWords.length){
+      panel.hidden = false;
+      body.innerHTML = r.topWords.map(function(w){
+        return '<tr><td>' + w.word.replace(/[<>&]/g, '') + '</td><td>' + w.count + '</td></tr>';
+      }).join('');
+    } else { panel.hidden = true; body.innerHTML = ''; }
+    status.textContent = r.words ? ('آخر تحديث: ' + r.words + ' كلمة') : '';
+  }
+  text.addEventListener('input', render);
+  document.getElementById('clear').addEventListener('click', function(){ text.value=''; render(); text.focus(); });
+  document.getElementById('sample').addEventListener('click', function(){ text.value = sample; render(); });
+  render();
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar')
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>

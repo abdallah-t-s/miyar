@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البطاقات التعليمية — أنشئ بطاقاتك وراجعها | مِعيار</title>
+<meta name="description" content="أداة بطاقات تعليمية عربية: أضف وجه البطاقة وظهرها، راجع بالقلب والخلط، علّم ما حفظته، واحفظ مجموعتك على جهازك. بلا حساب.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/cards.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="البطاقات التعليمية | مِعيار">
+<meta property="og:description" content="بطاقات تعليمية تعمل داخل متصفحك وتُحفظ على جهازك.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/cards.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="words.html">الكلمات</a>
+      <a href="chars.html">الحروف</a>
+      <a href="cards.html" aria-current="page">البطاقات</a>
+      <a href="planner.html">المذاكرة</a>
+      <a href="cite.html">المراجع</a>
+      <a href="units.html">الوحدات</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / البطاقات التعليمية</p>
+    <h1>البطاقات التعليمية</h1>
+    <p>اكتب السؤال في الوجه والجواب في الظهر، ثم راجع بالقلب. البطاقات تُحفظ في متصفحك على هذا الجهاز، ويمكنك تصديرها كملف نسخة احتياطية.</p>
+
+    <div class="panel">
+      <h2 style="font-size:1.15rem">إضافة بطاقة</h2>
+      <div class="row">
+        <div class="field">
+          <label for="front">الوجه (السؤال أو الكلمة)</label>
+          <input type="text" id="front" placeholder="مثال: ما عاصمة ألمانيا؟">
+        </div>
+        <div class="field">
+          <label for="back">الظهر (الجواب)</label>
+          <input type="text" id="back" placeholder="مثال: برلين">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="add" type="button">أضف البطاقة</button>
+        <span class="hint" id="msg" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><b id="n-total">0</b><span>بطاقة</span></div>
+        <div class="stat"><b id="n-known">0</b><span>محفوظة</span></div>
+        <div class="stat"><b id="n-unknown">0</b><span>تحتاج مراجعة</span></div>
+        <div class="stat"><b id="n-percent">0٪</b><span>نسبة الإنجاز</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-soft" id="start" type="button">ابدأ المراجعة</button>
+        <button class="btn btn-soft" id="shuffle" type="button">خلط الترتيب</button>
+        <button class="btn btn-soft" id="export" type="button">تصدير نسخة</button>
+        <button class="btn btn-soft" id="reset" type="button">مسح كل البطاقات</button>
+      </div>
+    </div>
+
+    <div class="panel" id="study" hidden>
+      <div class="card-stage" id="stage" role="button" tabindex="0" aria-label="اقلب البطاقة">
+        <div>
+          <div class="face" id="face">—</div>
+          <div class="side" id="side">اضغط على البطاقة لرؤية الظهر</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-soft" id="prev" type="button">السابق</button>
+        <button class="btn btn-primary" id="flip" type="button">اقلب</button>
+        <button class="btn btn-soft" id="next" type="button">التالي</button>
+        <button class="btn btn-soft" id="mark-known" type="button">حفظتها</button>
+        <button class="btn btn-soft" id="mark-unknown" type="button">أحتاج مراجعتها</button>
+        <button class="btn btn-soft" id="stop" type="button">إنهاء المراجعة</button>
+      </div>
+      <p class="hint" id="progress"></p>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:1.15rem">بطاقاتي</h2>
+      <p class="hint" id="empty-hint">لا توجد بطاقات بعد. أضف أول بطاقة من الأعلى.</p>
+      <ul class="card-list" id="list"></ul>
+    </div>
+
+    <section>
+      <h2>كيف تستخدمها للمراجعة؟</h2>
+      <ol>
+        <li>أضف من 10 إلى 20 بطاقة لموضوع واحد، بجواب قصير لا يزيد عن سطر.</li>
+        <li>اضغط «ابدأ المراجعة»، واقرأ السؤال، ثم قل الجواب بصوتك قبل القلب.</li>
+        <li>إذا أخطأت، اضغط «أحتاج مراجعتها» لتعود إليها، وإذا تذكرت اضغط «حفظتها».</li>
+        <li>راجع البطاقات غير المحفوظة في اليوم التالي، ثم بعد ثلاثة أيام، ثم بعد أسبوع.</li>
+      </ol>
+      <div class="note">البطاقات محفوظة في متصفح هذا الجهاز فقط. إذا فتحت الصفحة من جهاز آخر أو مسحت بيانات المتصفح فلن تجدها، ولهذا توجد أداة «تصدير نسخة» لتحتفظ بملف منها.</div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div>
+      <strong style="color:#fff">مِعيار | MIYAR</strong>
+      <p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p>
+    </div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var KEY = 'miyar.cards.v1';
+  var cards = [];
+  try { cards = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch(e) { cards = []; }
+  if (!Array.isArray(cards)) cards = [];
+
+  var idx = 0, flipped = false, studying = false;
+
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(cards)); } catch(e) { msg('تعذّر الحفظ في هذا المتصفح: ' + e.message); } }
+  function msg(t){ document.getElementById('msg').textContent = t; }
+  function esc(s){ return String(s).replace(/[<>&"]/g, function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]; }); }
+
+  function renderStats(){
+    var s = MIYAR.cardStats(cards);
+    document.getElementById('n-total').textContent = s.total.toLocaleString('ar-EG');
+    document.getElementById('n-known').textContent = s.known.toLocaleString('ar-EG');
+    document.getElementById('n-unknown').textContent = s.unknown.toLocaleString('ar-EG');
+    document.getElementById('n-percent').textContent = s.percent + '٪';
+  }
+  function renderList(){
+    var list = document.getElementById('list');
+    document.getElementById('empty-hint').hidden = cards.length > 0;
+    list.innerHTML = cards.map(function(c, i){
+      return '<li><div class="t"><b>' + esc(c.front) + '</b><span>' + esc(c.back) + (c.known ? ' · محفوظة' : '') + '</span></div>' +
+        '<button class="mini" data-toggle="' + i + '">' + (c.known ? 'إلغاء الحفظ' : 'حفظتها') + '</button>' +
+        '<button class="mini" data-del="' + i + '">حذف</button></li>';
+    }).join('');
+  }
+  function renderStudy(){
+    var panel = document.getElementById('study');
+    panel.hidden = !studying;
+    if (!studying) return;
+    if (!cards.length) { studying = false; panel.hidden = true; return; }
+    if (idx >= cards.length) idx = 0;
+    if (idx < 0) idx = cards.length - 1;
+    var c = cards[idx];
+    document.getElementById('face').textContent = flipped ? c.back : c.front;
+    document.getElementById('side').textContent = flipped ? 'الظهر — اضغط للرجوع إلى الوجه' : 'الوجه — اضغط لرؤية الظهر';
+    document.getElementById('progress').textContent = 'بطاقة ' + (idx + 1) + ' من ' + cards.length + (c.known ? ' · محفوظة' : ' · تحتاج مراجعة');
+  }
+  function renderAll(){ renderStats(); renderList(); renderStudy(); }
+
+  document.getElementById('add').addEventListener('click', function(){
+    var f = document.getElementById('front'), b = document.getElementById('back');
+    var front = f.value.trim(), back = b.value.trim();
+    if (!front || !back) { msg('اكتب الوجه والظهر معًا.'); return; }
+    cards.push({ front: front, back: back, known: false });
+    save(); f.value = ''; b.value = ''; f.focus();
+    msg('تمت إضافة البطاقة. المجموع الآن ' + cards.length + '.');
+    renderAll();
+  });
+  document.getElementById('front').addEventListener('keydown', function(e){ if (e.key === 'Enter') document.getElementById('back').focus(); });
+  document.getElementById('back').addEventListener('keydown', function(e){ if (e.key === 'Enter') document.getElementById('add').click(); });
+
+  document.getElementById('list').addEventListener('click', function(e){
+    var t = e.target;
+    if (t.dataset.toggle !== undefined) {
+      var i = +t.dataset.toggle;
+      cards[i].known = !cards[i].known; save(); renderAll();
+    }
+    if (t.dataset.del !== undefined) {
+      var j = +t.dataset.del;
+      if (confirm('حذف هذه البطاقة؟')) { cards.splice(j, 1); save(); renderAll(); }
+    }
+  });
+
+  document.getElementById('start').addEventListener('click', function(){
+    if (!cards.length) { msg('أضف بطاقة واحدة على الأقل قبل المراجعة.'); return; }
+    studying = true; idx = 0; flipped = false; renderAll();
+    document.getElementById('study').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.getElementById('stop').addEventListener('click', function(){ studying = false; renderAll(); });
+  document.getElementById('shuffle').addEventListener('click', function(){
+    cards = MIYAR.shuffle(cards); save(); idx = 0; flipped = false; renderAll(); msg('تم خلط الترتيب.');
+  });
+  document.getElementById('flip').addEventListener('click', function(){ flipped = !flipped; renderStudy(); });
+  document.getElementById('stage').addEventListener('click', function(){ flipped = !flipped; renderStudy(); });
+  document.getElementById('stage').addEventListener('keydown', function(e){ if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipped = !flipped; renderStudy(); } });
+  document.getElementById('next').addEventListener('click', function(){ idx++; flipped = false; renderStudy(); });
+  document.getElementById('prev').addEventListener('click', function(){ idx--; flipped = false; renderStudy(); });
+  document.getElementById('mark-known').addEventListener('click', function(){ if (!cards.length) return; cards[idx].known = true; save(); idx++; flipped = false; renderAll(); });
+  document.getElementById('mark-unknown').addEventListener('click', function(){ if (!cards.length) return; cards[idx].known = false; save(); idx++; flipped = false; renderAll(); });
+  document.getElementById('reset').addEventListener('click', function(){
+    if (!cards.length) return;
+    if (confirm('مسح كل البطاقات نهائيًا من هذا الجهاز؟')) { cards = []; save(); studying = false; renderAll(); msg('تم المسح.'); }
+  });
+  document.getElementById('export').addEventListener('click', function(){
+    if (!cards.length) { msg('لا توجد بطاقات لتصديرها.'); return; }
+    var data = JSON.stringify(cards, null, 2);
+    var a = document.createElement('a');
+    a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(data);
+    a.download = 'miyar-cards.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    msg('تم تجهيز ملف النسخة الاحتياطية.');
+  });
+
+  renderAll();
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar')
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>

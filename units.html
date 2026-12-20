@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محوّل الوحدات — طول ووزن ومساحة وحرارة | مِعيار</title>
+<meta name="description" content="حوّل بين وحدات الطول والوزن والمساحة والحجم والوقت والسرعة وحجم البيانات ودرجات الحرارة، بتحويل فوري ودقيق داخل المتصفح.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/units.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="محوّل الوحدات | مِعيار">
+<meta property="og:description" content="تحويل فوري بين وحدات الطول والوزن والمساحة والحجم والوقت والسرعة والبيانات والحرارة.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/units.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="words.html">الكلمات</a>
+      <a href="chars.html">الحروف</a>
+      <a href="cards.html">البطاقات</a>
+      <a href="planner.html">المذاكرة</a>
+      <a href="cite.html">المراجع</a>
+      <a href="units.html" aria-current="page">الوحدات</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / محوّل الوحدات</p>
+    <h1>محوّل الوحدات</h1>
+    <p>اختر نوع الوحدة، اكتب القيمة، واختر الوحدة الأصلية والوحدة المطلوبة. النتيجة تظهر أثناء الكتابة، وتُعرض أيضًا كل الوحدات الأخرى في نفس الفئة للمقارنة.</p>
+
+    <div class="panel">
+      <div class="row">
+        <div class="field">
+          <label for="category">نوع الوحدة</label>
+          <select id="category"></select>
+        </div>
+        <div class="field">
+          <label for="value">القيمة</label>
+          <input type="number" id="value" value="1" step="any" inputmode="decimal">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="from">من وحدة</label>
+          <select id="from"></select>
+        </div>
+        <div class="field">
+          <label for="to">إلى وحدة</label>
+          <select id="to"></select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-soft" id="swap" type="button">تبديل الوحدتين</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:1.15rem">النتيجة</h2>
+      <p class="output mono" id="result" aria-live="polite">—</p>
+      <p class="hint" id="formula"></p>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:1.15rem">كل الوحدات في هذه الفئة</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الوحدة</th><th>القيمة</th></tr></thead>
+          <tbody id="all"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <section>
+      <h2>ملاحظات على الدقة</h2>
+      <ul>
+        <li>التحويلات مبنية على قيم مرجعية ثابتة (مثال: 1 بوصة = 2.54 سنتيمتر بالضبط، 1 رطل = 0.45359237 كيلوجرام).</li>
+        <li>وحدات البيانات هنا تستخدم مضاعفات 1024 كما هو شائع في أنظمة التشغيل، لا 1000 كما في تعريفات مصنّعي التخزين.</li>
+        <li>درجات الحرارة تُحوَّل بمعادلاتها لا بمعامل ضرب، لأنها مقاييس نسبية.</li>
+        <li>الفدان محسوب على 4200.83 متر مربع، وهو الفدان المصري الشائع في العقارات الزراعية.</li>
+      </ul>
+      <div class="note">الأرقام تُقرَّب إلى 8 منازل عشرية كحد أقصى وتُعرض بالصيغة العلمية عند الحاجة، لذلك قد يظهر فرق ضئيل جدًا في آخر خانة عند التحويل ذهابًا وإيابًا.</div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div>
+      <strong style="color:#fff">مِعيار | MIYAR</strong>
+      <p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p>
+    </div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var cat = document.getElementById('category');
+  var from = document.getElementById('from');
+  var to = document.getElementById('to');
+  var value = document.getElementById('value');
+  var result = document.getElementById('result');
+  var formula = document.getElementById('formula');
+  var all = document.getElementById('all');
+
+  Object.keys(MIYAR.UNITS).forEach(function(k){
+    var o = document.createElement('option');
+    o.value = k; o.textContent = MIYAR.UNITS[k].label;
+    cat.appendChild(o);
+  });
+
+  function fillUnits(){
+    var units = MIYAR.UNITS[cat.value].units;
+    var keys = Object.keys(units);
+    [from, to].forEach(function(sel, i){
+      sel.innerHTML = '';
+      keys.forEach(function(k){
+        var o = document.createElement('option');
+        o.value = k; o.textContent = units[k][0];
+        sel.appendChild(o);
+      });
+      sel.value = keys[i === 0 ? 0 : Math.min(1, keys.length - 1)];
+    });
+    compute();
+  }
+
+  function compute(){
+    var v = parseFloat(value.value);
+    if (!isFinite(v)) { result.textContent = 'اكتب رقمًا صحيحًا.'; formula.textContent = ''; all.innerHTML = ''; return; }
+    var units = MIYAR.UNITS[cat.value].units;
+    var out;
+    try { out = MIYAR.convertUnit(cat.value, v, from.value, to.value); }
+    catch(e) { result.textContent = e.message; return; }
+    result.textContent = MIYAR.formatNumber(v) + ' ' + units[from.value][0] + ' = ' + MIYAR.formatNumber(out) + ' ' + units[to.value][0];
+    formula.textContent = cat.value === 'temp'
+      ? 'تحويل بمعادلة الحرارة، وليس بضرب في معامل.'
+      : 'المعامل: 1 ' + units[from.value][0] + ' = ' + MIYAR.formatNumber(MIYAR.round(units[from.value][1] / units[to.value][1], 8)) + ' ' + units[to.value][0];
+    all.innerHTML = Object.keys(units).map(function(k){
+      var r = MIYAR.convertUnit(cat.value, v, from.value, k);
+      return '<tr><td>' + units[k][0] + '</td><td class="mono">' + MIYAR.formatNumber(r) + '</td></tr>';
+    }).join('');
+  }
+
+  cat.addEventListener('change', fillUnits);
+  [from, to, value].forEach(function(el){ el.addEventListener('input', compute); el.addEventListener('change', compute); });
+  document.getElementById('swap').addEventListener('click', function(){
+    var t = from.value; from.value = to.value; to.value = t; compute();
+  });
+  fillUnits();
+
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar')
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>

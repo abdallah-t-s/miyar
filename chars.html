@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عدّاد الحروف — حروف ومسافات وأرقام وحدود المنصات | مِعيار</title>
+<meta name="description" content="احسب عدد الحروف في نصك بتفصيل: حروف عربية ولاتينية، أرقام، مسافات، وعلامات ترقيم، مع حدود النشر الشائعة وعدد الأحرف المرئية.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/chars.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="عدّاد الحروف | مِعيار">
+<meta property="og:description" content="تفصيل دقيق للحروف والمسافات والأرقام وعلامات الترقيم، مع حدود المنصات.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/chars.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="words.html">الكلمات</a>
+      <a href="chars.html" aria-current="page">الحروف</a>
+      <a href="cards.html">البطاقات</a>
+      <a href="planner.html">المذاكرة</a>
+      <a href="cite.html">المراجع</a>
+      <a href="units.html">الوحدات</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / عدّاد الحروف</p>
+    <h1>عدّاد الحروف</h1>
+    <p>هذه الأداة تعدّ الحروف لا الكلمات: تفصل بين الحروف العربية واللاتينية والأرقام والمسافات وعلامات الترقيم، وتحسب عدد الأحرف المرئية كما يراها القارئ.</p>
+
+    <div class="panel">
+      <label for="text">النص</label>
+      <textarea id="text" placeholder="ألصق النص هنا…" spellcheck="false"></textarea>
+      <div class="actions">
+        <button class="btn btn-soft" id="clear" type="button">تفريغ</button>
+        <span class="hint" id="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><b id="c-total">0</b><span>إجمالي الأحرف</span></div>
+        <div class="stat"><b id="c-nospace">0</b><span>بدون مسافات</span></div>
+        <div class="stat"><b id="c-letters">0</b><span>حروف</span></div>
+        <div class="stat"><b id="c-arabic">0</b><span>حروف عربية</span></div>
+        <div class="stat"><b id="c-latin">0</b><span>حروف لاتينية</span></div>
+        <div class="stat"><b id="c-digits">0</b><span>أرقام</span></div>
+        <div class="stat"><b id="c-spaces">0</b><span>مسافات وأسطر</span></div>
+        <div class="stat"><b id="c-punct">0</b><span>علامات ترقيم</span></div>
+        <div class="stat"><b id="c-graphemes">0</b><span>أحرف مرئية</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:1.15rem">المتبقي حتى حدّ النشر</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الحد</th><th>العدد</th><th>المتبقي</th></tr></thead>
+          <tbody id="limits"></tbody>
+        </table>
+      </div>
+      <p class="hint" style="margin-top:10px">الحدود المذكورة حدود نشر شائعة وقت بناء الأداة، وقد تتغير من منصة لأخرى. تُحسب على إجمالي الأحرف بما فيها المسافات.</p>
+    </div>
+
+    <section>
+      <h2>الفرق بين «إجمالي الأحرف» و«الأحرف المرئية»</h2>
+      <p>بعض الرموز التعبيرية والحروف المركّبة تُخزَّن داخليًا كعدة وحدات، لكنها تظهر للقارئ كحرف واحد. لهذا تعرض الأداة الرقمين: العدّ التقني، والعدّ المرئي. المنصات تختلف في أي الرقمين تحسبه، ولهذا قد تجد فرقًا بسيطًا عند اللصق في موقع آخر.</p>
+      <div class="note">لا تُخزَّن نصوصك ولا تُرسل: كل الحساب يجري في هذه الصفحة، ويختفي النص بمجرد إغلاقها.</div>
+    </section>
+
+    <section>
+      <h2>استخدامات عملية</h2>
+      <ul>
+        <li>ضبط طول عنوان صفحة أو وصف لمحركات البحث.</li>
+        <li>كتابة تغريدة أو منشور بحد أحرف معروف مسبقًا.</li>
+        <li>التأكد من أن نصًا قصيرًا لم يتجاوز حد نموذج إلكتروني.</li>
+      </ul>
+      <p>لعدّ الكلمات والجمل ومدة القراءة استخدم <a href="words.html">عدّاد الكلمات</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div>
+      <strong style="color:#fff">مِعيار | MIYAR</strong>
+      <p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p>
+    </div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var text = document.getElementById('text');
+  var LIMITS = [['منشور قصير (X)', 280], ['وصف صفحة لمحركات البحث', 160], ['عنوان صفحة', 60], ['رسالة نصية قصيرة', 160]];
+  function render(){
+    var r = MIYAR.analyzeChars(text.value);
+    var map = {'c-total':r.total,'c-nospace':r.noSpaces,'c-letters':r.letters,'c-arabic':r.arabic,'c-latin':r.latin,'c-digits':r.digits,'c-spaces':r.spaces,'c-punct':r.punct,'c-graphemes':r.graphemes};
+    Object.keys(map).forEach(function(id){ document.getElementById(id).textContent = map[id].toLocaleString('ar-EG'); });
+    document.getElementById('limits').innerHTML = LIMITS.map(function(l){
+      var left = l[1] - r.total;
+      var cls = left < 0 ? 'style="color:#B4441A;font-weight:700"' : '';
+      return '<tr><td>' + l[0] + '</td><td>' + l[1] + '</td><td ' + cls + '>' + (left < 0 ? ('تجاوز بـ ' + Math.abs(left)) : left) + '</td></tr>';
+    }).join('');
+    document.getElementById('status').textContent = r.total ? ('عدد الأحرف الآن: ' + r.total) : '';
+  }
+  text.addEventListener('input', render);
+  document.getElementById('clear').addEventListener('click', function(){ text.value=''; render(); text.focus(); });
+  render();
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar')
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>

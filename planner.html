@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منظم المذاكرة — جدول يومي حسب موادك وامتحاناتك | مِعيار</title>
+<meta name="description" content="أدخل موادك ودرجة صعوبتها ومواعيد امتحاناتها وعدد ساعاتك المتاحة، واحصل على جدول مذاكرة يومي موزّع تلقائيًا. أداة عربية مجانية بلا حساب.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/planner.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="منظم المذاكرة | مِعيار">
+<meta property="og:description" content="جدول مذاكرة يومي مبني على موادك ومواعيد امتحاناتك والوقت المتاح لك.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/planner.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="words.html">الكلمات</a>
+      <a href="chars.html">الحروف</a>
+      <a href="cards.html">البطاقات</a>
+      <a href="planner.html" aria-current="page">المذاكرة</a>
+      <a href="cite.html">المراجع</a>
+      <a href="units.html">الوحدات</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / منظم المذاكرة</p>
+    <h1>منظم المذاكرة</h1>
+    <p>أدخل موادك، وحدد لكل مادة درجة صعوبتها وموعد امتحانها إن وُجد، وحدد وقتك المتاح كل يوم. الأداة توزّع الجلسات على الأيام وتُعطي أولوية للمواد التي اقترب امتحانها.</p>
+
+    <div class="panel">
+      <h2 style="font-size:1.15rem">المواد</h2>
+      <div id="subjects"></div>
+      <div class="actions">
+        <button class="btn btn-soft" id="add-subject" type="button">أضف مادة</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:1.15rem">وقتك</h2>
+      <div class="row">
+        <div class="field">
+          <label for="start">تاريخ البداية</label>
+          <input type="date" id="start">
+        </div>
+        <div class="field">
+          <label for="days">عدد الأيام</label>
+          <input type="number" id="days" min="1" max="60" value="7">
+        </div>
+        <div class="field">
+          <label for="sessions">جلسات في اليوم</label>
+          <input type="number" id="sessions" min="1" max="6" value="2">
+        </div>
+        <div class="field">
+          <label for="minutes">دقائق الجلسة</label>
+          <input type="number" id="minutes" min="15" max="240" step="5" value="50">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="generate" type="button">أنشئ الجدول</button>
+        <button class="btn btn-soft" id="print" type="button">طباعة</button>
+        <span class="hint" id="msg" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="panel" id="result-panel" hidden>
+      <h2 style="font-size:1.15rem">الجدول</h2>
+      <p class="hint" id="summary"></p>
+      <div id="result"></div>
+    </div>
+
+    <section>
+      <h2>كيف يُبنى الجدول؟</h2>
+      <ul>
+        <li>لكل مادة وزن = درجة الصعوبة (1 إلى 5) × معامل الاستعجال.</li>
+        <li>معامل الاستعجال يرتفع كلما اقترب موعد الامتحان داخل المدة التي اخترتها.</li>
+        <li>عدد الجلسات الكلي = عدد الأيام × الجلسات في اليوم، ويُوزّع على المواد بنسبة أوزانها.</li>
+        <li>لا تُكرَّر المادة في جلستين متتاليتين إن كانت هناك مادة أخرى تحتاج جلسات.</li>
+        <li>يوم الامتحان نفسه تُعلَّم جلسته بـ«مراجعة أخيرة قبل الامتحان».</li>
+      </ul>
+      <div class="note">هذا تنظيم مقترح لا خطة مضمونة: عدّله حسب ظروفك. الأداة لا تعرف سرعتك في الحفظ ولا وقت انتقالك، وقد تحتاج جلسة أطول لمادة صعبة.</div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div>
+      <strong style="color:#fff">مِعيار | MIYAR</strong>
+      <p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p>
+    </div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var wrap = document.getElementById('subjects');
+  var msgEl = document.getElementById('msg');
+
+  function addRow(name, diff, exam){
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.style.marginBottom = '10px';
+    row.innerHTML = '<div class="field" style="flex:2 1 200px"><label>اسم المادة</label><input type="text" class="s-name" placeholder="مثال: رياضيات" value="' + (name || '') + '"></div>' +
+      '<div class="field" style="flex:0 1 130px"><label>الصعوبة</label><select class="s-diff">' +
+      [1,2,3,4,5].map(function(n){ return '<option value="' + n + '"' + ((diff || 3) === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="field" style="flex:1 1 170px"><label>موعد الامتحان <span class="hint">(اختياري)</span></label><input type="date" class="s-exam" value="' + (exam || '') + '"></div>' +
+      '<div class="field" style="flex:0 0 auto;align-self:flex-end"><button class="mini" type="button">حذف</button></div>';
+    row.querySelector('button').addEventListener('click', function(){ row.remove(); });
+    wrap.appendChild(row);
+  }
+
+  document.getElementById('start').value = MIYAR.isoDate(new Date());
+  addRow('', 3, '');
+  addRow('', 3, '');
+
+  document.getElementById('add-subject').addEventListener('click', function(){ addRow('', 3, ''); });
+
+  document.getElementById('generate').addEventListener('click', function(){
+    var rows = Array.prototype.slice.call(wrap.querySelectorAll('.row'));
+    var subjects = rows.map(function(r){
+      return { name: r.querySelector('.s-name').value.trim(), difficulty: r.querySelector('.s-diff').value, exam: r.querySelector('.s-exam').value };
+    }).filter(function(s){ return s.name; });
+    if (!subjects.length) { msgEl.textContent = 'أضف اسم مادة واحدة على الأقل.'; return; }
+    var opts = {
+      subjects: subjects,
+      start: document.getElementById('start').value,
+      days: document.getElementById('days').value,
+      sessionsPerDay: document.getElementById('sessions').value,
+      minutesPerSession: document.getElementById('minutes').value
+    };
+    var res;
+    try { res = MIYAR.planSchedule(opts); } catch(e) { msgEl.textContent = e.message; return; }
+    msgEl.textContent = 'تم إنشاء الجدول.';
+    var panel = document.getElementById('result-panel');
+    panel.hidden = false;
+    var totalMin = 0;
+    res.plan.forEach(function(d){ d.slots.forEach(function(s){ totalMin += s.minutes; }); });
+    document.getElementById('summary').textContent = 'من ' + res.plan[0].date + ' إلى ' + res.plan[res.plan.length - 1].date + ' · ' +
+      res.plan.reduce(function(n, d){ return n + d.slots.length; }, 0) + ' جلسة · ' + totalMin + ' دقيقة مذاكرة إجمالًا.';
+    document.getElementById('result').innerHTML = res.plan.map(function(d){
+      var items = d.slots.length
+        ? d.slots.map(function(s){ return '<li><strong>' + s.subject + '</strong> — ' + s.minutes + ' دقيقة · ' + s.kind + '</li>'; }).join('')
+        : '<li class="hint">يوم راحة</li>';
+      return '<div class="plan-day"><h3><span>' + d.dayName + '</span><span class="d">' + d.date + '</span></h3><ul>' + items + '</ul></div>';
+    }).join('');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar')
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>
