@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منسّق المراجع — APA وMLA وChicago وIEEE | مِعيار</title>
+<meta name="description" content="أدخل بيانات الكتاب أو المقال أو صفحة الويب مرة واحدة، واحصل على صياغة المرجع بأنماط APA 7 وMLA 9 وChicago وIEEE، جاهزة للنسخ.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/cite.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="منسّق المراجع | مِعيار">
+<meta property="og:description" content="بيانات مصدرك مرة واحدة، وأربعة أنماط توثيق جاهزة للنسخ.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/cite.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="words.html">الكلمات</a>
+      <a href="chars.html">الحروف</a>
+      <a href="cards.html">البطاقات</a>
+      <a href="planner.html">المذاكرة</a>
+      <a href="cite.html" aria-current="page">المراجع</a>
+      <a href="units.html">الوحدات</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / منسّق المراجع</p>
+    <h1>منسّق المراجع</h1>
+    <p>أدخل بيانات المصدر مرة واحدة، واحصل على صياغته في أربعة أنماط توثيق شائعة. اكتب كل مؤلف في سطر منفصل بصيغة «اللقب، الاسم» للحصول على الصياغة الصحيحة.</p>
+
+    <div class="panel">
+      <div class="row">
+        <div class="field">
+          <label for="type">نوع المصدر</label>
+          <select id="type">
+            <option value="book">كتاب</option>
+            <option value="journal">مقال في دورية</option>
+            <option value="web">صفحة على الإنترنت</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="year">سنة النشر</label>
+          <input type="number" id="year" min="1000" max="2100" placeholder="2024">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="authors">المؤلفون <span class="hint">(كل مؤلف في سطر، بصيغة: اللقب، الاسم)</span></label>
+        <textarea id="authors" style="min-height:80px" placeholder="Saussure, Ferdinand&#10;Smith, John"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="title">عنوان المصدر</label>
+        <input type="text" id="title" placeholder="عنوان الكتاب أو المقال">
+      </div>
+
+      <div class="row" id="row-book">
+        <div class="field">
+          <label for="publisher">الناشر</label>
+          <input type="text" id="publisher" placeholder="اسم دار النشر">
+        </div>
+      </div>
+
+      <div class="row" id="row-journal" hidden>
+        <div class="field">
+          <label for="journal">اسم الدورية</label>
+          <input type="text" id="journal" placeholder="اسم المجلة">
+        </div>
+        <div class="field">
+          <label for="volume">المجلد</label>
+          <input type="text" id="volume" placeholder="12">
+        </div>
+        <div class="field">
+          <label for="issue">العدد</label>
+          <input type="text" id="issue" placeholder="3">
+        </div>
+        <div class="field">
+          <label for="pages">الصفحات</label>
+          <input type="text" id="pages" placeholder="15-22">
+        </div>
+      </div>
+
+      <div class="row" id="row-web" hidden>
+        <div class="field">
+          <label for="site">اسم الموقع</label>
+          <input type="text" id="site" placeholder="اسم الموقع">
+        </div>
+        <div class="field">
+          <label for="accessed">تاريخ الاطلاع</label>
+          <input type="date" id="accessed">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="url">الرابط <span class="hint">(اختياري)</span></label>
+        <input type="url" id="url" placeholder="https://example.com" dir="ltr">
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="go" type="button">أنشئ المراجع</button>
+        <span class="hint" id="msg" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div id="out"></div>
+
+    <section>
+      <h2>ملاحظات على الأنماط</h2>
+      <ul>
+        <li><strong>APA 7</strong>: يشترط سنة النشر، وتُكتب أسماء المؤلفين باللقب ثم الحروف الأولى من الاسم.</li>
+        <li><strong>MLA 9</strong>: يبدأ بالمؤلف الأول باللقب ثم الاسم، ويستخدم صيغة «et al.» لأكثر من مؤلفين.</li>
+        <li><strong>Chicago</strong>: هنا بصيغة قائمة المراجع (Bibliography)، وتُكتب أسماء المؤلفين كاملة.</li>
+        <li><strong>IEEE</strong>: تُرقَّم المراجع في قائمة، وتُكتب أسماء المؤلفين بالحروف الأولى أولًا.</li>
+      </ul>
+      <div class="note">الأداة تصوغ النص من الحقول التي تكتبها ولا تتحقق من صحة البيانات نفسها. راجع القواعد التفصيلية لكل نمط قبل التسليم، خاصة في حالة المصادر المترجمة أو المؤلف المؤسسي أو أكثر من عشرين مؤلفًا.</div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div>
+      <strong style="color:#fff">مِعيار | MIYAR</strong>
+      <p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p>
+    </div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var type = document.getElementById('type');
+  var STYLES = [['apa', 'APA 7'], ['mla', 'MLA 9'], ['chicago', 'Chicago'], ['ieee', 'IEEE']];
+  var msgEl = document.getElementById('msg');
+
+  function toggleRows(){
+    document.getElementById('row-book').hidden = type.value !== 'book';
+    document.getElementById('row-journal').hidden = type.value !== 'journal';
+    document.getElementById('row-web').hidden = type.value !== 'web';
+  }
+  type.addEventListener('change', toggleRows);
+  toggleRows();
+
+  function val(id){ return document.getElementById(id).value.trim(); }
+
+  document.getElementById('go').addEventListener('click', function(){
+    var data = {
+      type: type.value, authors: val('authors'), title: val('title'), year: val('year'),
+      publisher: val('publisher'), journal: val('journal'), volume: val('volume'), issue: val('issue'),
+      pages: val('pages'), site: val('site'), accessed: val('accessed'), url: val('url')
+    };
+    if (!data.title) { msgEl.textContent = 'اكتب عنوان المصدر أولًا.'; return; }
+    if (!data.year) { msgEl.textContent = 'اكتب سنة النشر (أو اتركها فارغة لتظهر «د.ت.»).'; }
+    else { msgEl.textContent = ''; }
+    var html = STYLES.map(function(s){
+      var text = MIYAR.formatCitation(data, s[0]);
+      var plain = text.replace(/\*/g, '');
+      var shown = text.replace(/[<>&"]/g, function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]; })
+                      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      return '<div class="panel"><h2 style="font-size:1.05rem;display:flex;justify-content:space-between;gap:10px;align-items:center">' +
+        '<span>' + s[1] + '</span><button class="mini" data-copy="' + s[0] + '">نسخ</button></h2>' +
+        '<p class="output plain mono" id="out-' + s[0] + '" data-raw="' + plain.replace(/[<>&"]/g, function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]; }) + '">' + shown + '</p></div>';
+    }).join('');
+    document.getElementById('out').innerHTML = html;
+    document.getElementById('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('out').addEventListener('click', function(e){
+    var b = e.target;
+    if (!b.dataset.copy) return;
+    var el = document.getElementById('out-' + b.dataset.copy);
+    var text = el.dataset.raw || el.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ b.textContent = 'تم النسخ'; setTimeout(function(){ b.textContent = 'نسخ'; }, 1500); },
+        function(){ msgEl.textContent = 'تعذّر النسخ تلقائيًا؛ حدد النص وانسخه يدويًا.'; });
+    } else {
+      msgEl.textContent = 'المتصفح لا يدعم النسخ التلقائي؛ حدد النص وانسخه يدويًا.';
+    }
+  });
+
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar')
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>
