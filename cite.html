@@ -162,9 +162,12 @@
     else { msgEl.textContent = ''; }
     var html = STYLES.map(function(s){
       var text = MIYAR.formatCitation(data, s[0]);
+      var plain = text.replace(/\*/g, '');
+      var shown = text.replace(/[<>&"]/g, function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]; })
+                      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
       return '<div class="panel"><h2 style="font-size:1.05rem;display:flex;justify-content:space-between;gap:10px;align-items:center">' +
         '<span>' + s[1] + '</span><button class="mini" data-copy="' + s[0] + '">نسخ</button></h2>' +
-        '<p class="output plain mono" id="out-' + s[0] + '">' + text.replace(/[<>&]/g, function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]; }) + '</p></div>';
+        '<p class="output plain mono" id="out-' + s[0] + '" data-raw="' + plain.replace(/[<>&"]/g, function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]; }) + '">' + shown + '</p></div>';
     }).join('');
     document.getElementById('out').innerHTML = html;
     document.getElementById('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -173,7 +176,8 @@
   document.getElementById('out').addEventListener('click', function(e){
     var b = e.target;
     if (!b.dataset.copy) return;
-    var text = document.getElementById('out-' + b.dataset.copy).textContent;
+    var el = document.getElementById('out-' + b.dataset.copy);
+    var text = el.dataset.raw || el.textContent;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function(){ b.textContent = 'تم النسخ'; setTimeout(function(){ b.textContent = 'نسخ'; }, 1500); },
         function(){ msgEl.textContent = 'تعذّر النسخ تلقائيًا؛ حدد النص وانسخه يدويًا.'; });

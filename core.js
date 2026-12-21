@@ -149,7 +149,9 @@
   function formatNumber(n) {
     if (typeof n !== 'number') return String(n);
     var abs = Math.abs(n);
-    if (abs !== 0 && (abs < 1e-4 || abs >= 1e9)) return n.toExponential(6).replace(/e([+-])(\d)$/, 'e$10$2');
+    if (abs !== 0 && (abs < 1e-4 || abs >= 1e9)) {
+      return n.toExponential(6).replace(/(\.\d*?)0+e/, '$1e').replace(/\.e/, 'e').replace(/e([+-])0*(\d)/, 'e$1$2');
+    }
     return String(parseFloat(n.toFixed(8)));
   }
 
@@ -367,13 +369,15 @@
         var pick = -1;
         var bestScore = -1;
         var prev = slots.length ? slots[slots.length - 1].subject : '';
-        for (var k = 0; k < quota.length; k++) {
-          if (remaining[k] <= 0) continue;
-          if (quota[k].name === prev && quota.length > 1) continue;
-          var examBoost = quota[k].exam ? Math.max(0, 3 - Math.round((new Date(quota[k].exam + 'T00:00:00') - date) / 86400000)) : 0;
-          var score = remaining[k] * 2 + examBoost;
-          if (quota[k].exam && new Date(quota[k].exam + 'T00:00:00') < date) score -= 1;
-          if (score > bestScore) { bestScore = score; pick = k; }
+        for (var pass = 0; pass < 2 && pick === -1; pass++) {
+          for (var k = 0; k < quota.length; k++) {
+            if (remaining[k] <= 0) continue;
+            if (pass === 0 && quota.length > 1 && quota[k].name === prev) continue;
+            var examBoost = quota[k].exam ? Math.max(0, 3 - Math.round((new Date(quota[k].exam + 'T00:00:00') - date) / 86400000)) : 0;
+            var score = remaining[k] * 2 + examBoost;
+            if (quota[k].exam && new Date(quota[k].exam + 'T00:00:00') < date) score -= 1;
+            if (score > bestScore) { bestScore = score; pick = k; }
+          }
         }
         if (pick === -1) break;
         remaining[pick]--;
