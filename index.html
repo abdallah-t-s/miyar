@@ -17,6 +17,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"مِعيار | MIYAR","alternateName":"MIYAR","url":"https://abdallah-t-s.github.io/miyar/","inLanguage":"ar","description":"منصة عربية للأدوات الرقمية والمعرفة والمنتجات الرقمية."}
 </script>
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
@@ -36,7 +37,7 @@
   <div class="wrap">
     <span class="eyebrow">أدوات عربية تعمل فورًا — بلا حساب وبلا تحميل</span>
     <h1>المعرفة التي تساعدك على الإنجاز، والأدوات التي تحوّل المعرفة إلى عمل.</h1>
-    <p class="lead">أربع وعشرون أداة عملية تعمل داخل متصفحك الآن: عدّ الكلمات والحروف، تنظيف النصوص ومقارنتها، بطاقات تعليمية، منظم مذاكرة، مؤقت تركيز، متتبع عادات، تنسيق المراجع، حساب النسب والتواريخ، وتحويل الوحدات. لا تسجيل، ولا رفع لملفاتك إلى أي مكان.</p>
+    <p class="lead">ثلاثون أداة عملية تعمل داخل متصفحك الآن، منها ست للألمانية: عدّ الكلمات والحروف، تنظيف النصوص ومقارنتها، بطاقات تعليمية، منظم مذاكرة، مؤقت تركيز، متتبع عادات، تنسيق المراجع، حساب النسب والتواريخ، وتحويل الوحدات. لا تسجيل، ولا رفع لملفاتك إلى أي مكان.</p>
     <div class="cta">
       <a class="btn btn-primary" href="tools.html">تصفح الأدوات</a>
       <a class="btn btn-ghost" href="store.html">حقيبة الطالب الجامعي</a>
@@ -137,10 +138,19 @@
 <script src="core.js"></script>
 <script>
 (function(){
-  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar')
-    .then(function(r){ return r.json(); })
-    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
-    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+  (function(){
+    var KEY = 'miyar.visits.v1', el = document.getElementById('visits');
+    function paint(v){ if (el) el.textContent = (typeof v === 'number') ? v.toLocaleString('ar-EG') : 'غير متاح'; }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { cached = null; }
+    if (cached && cached.t && (Date.now() - cached.t) < 900000) { paint(cached.v); return; }
+    fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+      .then(function(d){
+        if (d && typeof d.value === 'number') { paint(d.value); try { localStorage.setItem(KEY, JSON.stringify({v: d.value, t: Date.now()})); } catch(e) {} }
+        else paint(cached ? cached.v : null);
+      })
+      .catch(function(){ paint(cached ? cached.v : null); });
+  })();
 })();
 </script>
 </body>
