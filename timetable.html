@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>جدول الدراسة الأسبوعي — شبكة قابلة للطباعة | مِعيار</title>
 <meta name="description" content="ابنِ جدول أسبوعك بشبكة أيام وفترات، اكتب المواد في الخانات، ثم اطبع الجدول أو احفظه في متصفحك.">
+<meta property="og:type" content="website">
 <link rel="canonical" href="https://abdallah-t-s.github.io/miyar/timetable.html">
 <meta name="theme-color" content="#0A1733">
 <meta property="og:title" content="جدول الدراسة الأسبوعي — شبكة قابلة للطباعة | مِعيار">
@@ -15,6 +16,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebApplication", "name": "جدول الدراسة الأسبوعي", "url": "https://abdallah-t-s.github.io/miyar/timetable.html", "description": "ابنِ جدول أسبوعك بشبكة أيام وفترات، اكتب المواد في الخانات، ثم اطبع الجدول أو احفظه في متصفحك.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "مِعيار | MIYAR"}}
 </script>
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
@@ -92,7 +94,7 @@
     for (var i = 0; i < p; i++) {
       html += '<tr><th>' + PERIODS[i] + '</th>';
       for (var j = 0; j < d; j++) {
-        html += '<td><input type="text" class="cell" data-p="' + i + '" data-d="' + j + '" placeholder="—" style="border:none;padding:4px;font-size:.95rem"></td>';
+        html += '<td><input type="text" class="cell" data-p="' + i + '" data-d="' + j + '" placeholder="—" style="border:none;padding:4px;font-size:.95rem" aria-label="—"></td>';
       }
       html += '</tr>';
     }
@@ -117,9 +119,19 @@
     msg.textContent = 'تم الاسترجاع.';
   });
   build();
-  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
-    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
-    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+  (function(){
+    var KEY = 'miyar.visits.v1', el = document.getElementById('visits');
+    function paint(v){ if (el) el.textContent = (typeof v === 'number') ? v.toLocaleString('ar-EG') : 'غير متاح'; }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { cached = null; }
+    if (cached && cached.t && (Date.now() - cached.t) < 900000) { paint(cached.v); return; }
+    fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+      .then(function(d){
+        if (d && typeof d.value === 'number') { paint(d.value); try { localStorage.setItem(KEY, JSON.stringify({v: d.value, t: Date.now()})); } catch(e) {} }
+        else paint(cached ? cached.v : null);
+      })
+      .catch(function(){ paint(cached ? cached.v : null); });
+  })();
 })();
 </script>
 </body>
