@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل تكرار الكلمات — الكلمات الأكثر استخدامًا في نصك | مِعيار</title>
+<meta name="description" content="احسب تكرار كل كلمة في نصك، واعرف الكلمات المتكررة والكلمات الفريدة، مع تنزيل النتائج كملف CSV. أداة عربية مجانية.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/word-frequency.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="تحليل تكرار الكلمات — الكلمات الأكثر استخدامًا في نصك | مِعيار">
+<meta property="og:description" content="احسب تكرار كل كلمة في نصك، واعرف الكلمات المتكررة والكلمات الفريدة، مع تنزيل النتائج كملف CSV. أداة عربية مجانية.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/word-frequency.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a><a href="store.html">المتجر</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / تحليل تكرار الكلمات</p>
+    <h1>تحليل تكرار الكلمات</h1>
+    <p>قائمة مرتبة بكل كلمة في نصك وعدد مرات ظهورها. مفيدة لمراجعة صياغة بحث، أو لمعرفة المصطلحات التي يتكرر استخدامها، أو لاستخراج مفردات نص لغوي.</p>
+    <div class="panel">
+      <label for="text">النص</label>
+      <textarea id="text" placeholder="ألصق النص لتحليل تكرار كلماته…" spellcheck="false"></textarea>
+      <div class="row" style="margin-top:12px">
+        <div class="field"><label for="minlen">أقل طول للكلمة</label><input type="number" id="minlen" min="1" max="10" value="2"></div>
+        <div class="field"><label for="stop">كلمات الربط</label><select id="stop"><option value="skip">استبعادها</option><option value="keep">احتسابها</option></select></div>
+        <div class="field" style="flex:0 0 auto;align-self:flex-end"><button class="btn btn-primary" id="go" type="button">حلّل</button></div>
+      </div>
+      <p class="hint" id="msg" aria-live="polite"></p>
+    </div>
+
+    <div class="panel" id="out-panel" hidden>
+      <div class="stats">
+        <div class="stat"><b id="s-all">0</b><span>كلمة في النص</span></div>
+        <div class="stat"><b id="s-total">0</b><span>كلمة محتسبة</span></div>
+        <div class="stat"><b id="s-unique">0</b><span>كلمة فريدة</span></div>
+        <div class="stat"><b id="s-top">—</b><span>الأكثر تكرارًا</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-soft" id="csv" type="button">تنزيل CSV</button>
+      </div>
+      <div class="table-wrap" style="margin-top:10px">
+        <table><thead><tr><th>#</th><th>الكلمة</th><th>التكرار</th><th>النسبة</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+    </div>
+
+    <section>
+      <h2>ماذا تفعل بهذه القائمة؟</h2>
+      <ul>
+        <li><strong>تكرار عالٍ لكلمة عادية:</strong> احتمال أن يكون النص ضعيف الصياغة أو يعيد نفس الفكرة.</li>
+        <li><strong>تكرار عالٍ لمصطلح:</strong> هذا محور النص فعلًا؛ تأكد أنك عرّفته في أول مرة.</li>
+        <li><strong>كلمات مهمة تظهر مرة واحدة:</strong> مواضع تحتاج شرحًا أو ربطًا.</li>
+      </ul>
+      <div class="note">القائمة تشمل كل الكلمات ما عدا كلمات الربط (إن اخترت استبعادها)، ولا تُوحّد جذور الكلمات: «الكتاب» و«كتاب» تُحسبان كلمتين مختلفتين.</div>
+    </section>
+    <div class="tool-strip">
+      <a href="words.html">عدّاد الكلمات</a>
+      <a href="chars.html">عدّاد الحروف</a>
+      <a href="clean.html">منظّف النصوص</a>
+      <a href="diff.html">مقارنة نصين</a>
+      <a href="quiz.html">مولد الاختبارات</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var msg = document.getElementById('msg'), rows = [], lastText = '';
+  function run(){
+    var text = document.getElementById('text').value;
+    if (!text.trim()) { msg.textContent = 'ألصق نصًا أولًا.'; return; }
+    var r = MIYAR.wordFrequency(text, {
+      minLength: document.getElementById('minlen').value,
+      skipStopwords: document.getElementById('stop').value === 'skip'
+    });
+    rows = r.list;
+    document.getElementById('out-panel').hidden = false;
+    document.getElementById('s-all').textContent = r.allWords.toLocaleString('ar-EG');
+    document.getElementById('s-total').textContent = r.totalWords.toLocaleString('ar-EG');
+    document.getElementById('s-unique').textContent = r.unique.toLocaleString('ar-EG');
+    document.getElementById('s-top').textContent = r.list.length ? r.list[0].word : '—';
+    document.getElementById('rows').innerHTML = r.list.slice(0, 300).map(function(w, i){
+      var pct = r.totalWords ? (w.count / r.totalWords * 100).toFixed(1) : '0';
+      return '<tr><td>' + (i + 1) + '</td><td>' + w.word.replace(/[<>&]/g, '') + '</td><td>' + w.count + '</td><td>' + pct + '٪</td></tr>';
+    }).join('');
+    msg.textContent = r.list.length > 300 ? 'تُعرض أول ٣٠٠ كلمة، والملف يحتوي الكل.' : '';
+  }
+  document.getElementById('go').addEventListener('click', run);
+  document.getElementById('csv').addEventListener('click', function(){
+    if (!rows.length) { msg.textContent = 'حلّل نصًا أولًا.'; return; }
+    var csv = 'الكلمة,التكرار\n' + rows.map(function(w){ return '"' + w.word.replace(/"/g, '""') + '",' + w.count; }).join('\n');
+    var a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent('\ufeff' + csv);
+    a.download = 'miyar-word-frequency.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>

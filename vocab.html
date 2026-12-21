@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منظم الكلمات الجديدة — قائمة مفردات واختبار | مِعيار</title>
+<meta name="description" content="سجّل كلماتك الجديدة مع المعنى والمثال، راجعها كبطاقات، وعلّم ما حفظته. أداة عربية لمتعلمي اللغات تعمل داخل المتصفح.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/vocab.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="منظم الكلمات الجديدة — قائمة مفردات واختبار | مِعيار">
+<meta property="og:description" content="سجّل كلماتك الجديدة مع المعنى والمثال، راجعها كبطاقات، وعلّم ما حفظته. أداة عربية لمتعلمي اللغات تعمل داخل المتصفح.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/vocab.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a><a href="store.html">المتجر</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / منظم الكلمات الجديدة</p>
+    <h1>منظم الكلمات الجديدة</h1>
+    <p>قائمة مفرداتك مع مثال من عندك، واختبار بطاقات سريع. تُحفظ على جهازك، وتُصدَّر كنسخة احتياطية.</p>
+    <div class="panel">
+      <div class="row">
+        <div class="field" style="flex:1 1 160px"><label for="word">الكلمة</label><input type="text" id="word" placeholder="مثال: der Termin"></div>
+        <div class="field" style="flex:1 1 200px"><label for="meaning">المعنى</label><input type="text" id="meaning" placeholder="مثال: الموعد"></div>
+        <div class="field" style="flex:2 1 220px"><label for="example">مثال في جملة <span class="hint">(اختياري)</span></label><input type="text" id="example" placeholder="Ich habe einen Termin um 10 Uhr."></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="add" type="button">أضف الكلمة</button>
+        <span class="hint" id="msg" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><b id="s-count">0</b><span>كلمة</span></div>
+        <div class="stat"><b id="s-known">0</b><span>حفظتها</span></div>
+        <div class="stat"><b id="s-percent">0٪</b><span>النسبة</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-soft" id="quiz" type="button">ابدأ اختبارًا</button>
+        <button class="btn btn-soft" id="export" type="button">تصدير نسخة</button>
+        <button class="btn btn-soft" id="clear" type="button">مسح الكل</button>
+      </div>
+    </div>
+
+    <div class="panel" id="quiz-panel" hidden>
+      <div class="card-stage" id="stage"><div><div class="face" id="face">—</div><div class="side" id="side">اضغط لكشف المعنى</div></div></div>
+      <div class="actions">
+        <button class="btn btn-soft" id="next" type="button">كلمة أخرى</button>
+        <button class="btn btn-soft" id="known" type="button">حفظتها</button>
+        <button class="btn btn-soft" id="stop" type="button">إنهاء الاختبار</button>
+      </div>
+      <p class="hint" id="progress"></p>
+    </div>
+
+    <div class="table-wrap">
+      <table><thead><tr><th>الكلمة</th><th>المعنى</th><th>مثال</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <p class="hint" id="empty">لا توجد كلمات بعد.</p>
+
+    <section>
+      <h2>طريقة استخدام القائمة</h2>
+      <ul>
+        <li>أضف ١٠ كلمات في الجلسة، لا ٥٠. القائمة الطويلة لا تُراجع.</li>
+        <li>اكتب المثال من عندك، لا منسوخًا من القاموس؛ المثال الذي تكتبه هو الذي يثبّت الكلمة.</li>
+        <li>في الاختبار، قل المعنى قبل الضغط على البطاقة، ثم علّم «حفظتها» فقط إن تذكرت.</li>
+      </ul>
+      <div class="note">القائمة محفوظة في متصفح هذا الجهاز فقط، ولذلك يوجد تصدير نسخة احتياطية بصيغة JSON.</div>
+    </section>
+    <div class="tool-strip">
+      <a href="cards.html">البطاقات التعليمية</a>
+      <a href="quiz.html">مولد الاختبارات</a>
+      <a href="habits.html">متتبع العادات</a>
+      <a href="focus.html">مؤقت التركيز</a>
+      <a href="library.html">كل الأدلة</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var KEY = 'miyar.vocab.v1';
+  var words = [];
+  try { words = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch(e) { words = []; }
+  if (!Array.isArray(words)) words = [];
+  var msg = document.getElementById('msg'), idx = 0, flipped = false, quizzing = false;
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(words)); } catch(e) { msg.textContent = 'تعذّر الحفظ.'; } }
+  function esc(s){ return String(s || '').replace(/[<>&"]/g, function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]; }); }
+  function render(){
+    var known = words.filter(function(w){ return w.known; }).length;
+    document.getElementById('s-count').textContent = words.length.toLocaleString('ar-EG');
+    document.getElementById('s-known').textContent = known.toLocaleString('ar-EG');
+    document.getElementById('s-percent').textContent = (words.length ? Math.round(known / words.length * 100) : 0) + '٪';
+    document.getElementById('empty').hidden = words.length > 0;
+    document.getElementById('rows').innerHTML = words.map(function(w, i){
+      return '<tr><td>' + esc(w.word) + (w.known ? ' <span class="pill">محفوظة</span>' : '') + '</td><td>' + esc(w.meaning) + '</td><td>' + esc(w.example || '—') + '</td>' +
+        '<td><button class="mini" data-toggle="' + i + '">' + (w.known ? 'إلغاء' : 'حفظتها') + '</button> <button class="mini" data-del="' + i + '">حذف</button></td></tr>';
+    }).join('');
+  }
+  function paint(){
+    if (!words.length) { document.getElementById('quiz-panel').hidden = true; return; }
+    var w = words[idx % words.length];
+    document.getElementById('face').textContent = flipped ? w.meaning : w.word;
+    document.getElementById('side').textContent = flipped ? (w.example || 'المعنى') : 'اضغط لكشف المعنى';
+    document.getElementById('progress').textContent = 'كلمة ' + ((idx % words.length) + 1) + ' من ' + words.length;
+  }
+  document.getElementById('add').addEventListener('click', function(){
+    var w = document.getElementById('word').value.trim(), m = document.getElementById('meaning').value.trim();
+    if (!w || !m) { msg.textContent = 'اكتب الكلمة والمعنى.'; return; }
+    words.unshift({ word: w, meaning: m, example: document.getElementById('example').value.trim(), known: false });
+    save();
+    document.getElementById('word').value = ''; document.getElementById('meaning').value = ''; document.getElementById('example').value = '';
+    msg.textContent = 'تمت الإضافة.'; render();
+  });
+  document.getElementById('rows').addEventListener('click', function(e){
+    var t = e.target;
+    if (t.dataset.toggle !== undefined) { var i = +t.dataset.toggle; words[i].known = !words[i].known; save(); render(); }
+    if (t.dataset.del !== undefined) { var j = +t.dataset.del; if (confirm('حذف هذه الكلمة؟')) { words.splice(j, 1); save(); render(); } }
+  });
+  document.getElementById('quiz').addEventListener('click', function(){
+    if (!words.length) { msg.textContent = 'أضف كلمات أولًا.'; return; }
+    quizzing = true; idx = 0; flipped = false;
+    document.getElementById('quiz-panel').hidden = false;
+    paint();
+    document.getElementById('quiz-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.getElementById('stage').addEventListener('click', function(){ flipped = !flipped; paint(); });
+  document.getElementById('next').addEventListener('click', function(){ idx++; flipped = false; paint(); });
+  document.getElementById('known').addEventListener('click', function(){ if (!words.length) return; words[idx % words.length].known = true; save(); idx++; flipped = false; render(); paint(); });
+  document.getElementById('stop').addEventListener('click', function(){ document.getElementById('quiz-panel').hidden = true; });
+  document.getElementById('clear').addEventListener('click', function(){ if (words.length && confirm('مسح كل الكلمات؟')) { words = []; save(); render(); } });
+  document.getElementById('export').addEventListener('click', function(){
+    if (!words.length) { msg.textContent = 'لا توجد كلمات لتصديرها.'; return; }
+    var a = document.createElement('a');
+    a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(words, null, 2));
+    a.download = 'miyar-vocab.json'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  render(); paint();
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>

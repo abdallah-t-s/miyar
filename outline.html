@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مخطط البحث — هيكل أقسامك وتوزيع الكلمات | مِعيار</title>
+<meta name="description" content="ابنِ هيكل بحثك قسمًا بقسم، وحدّد لكل قسم فكرته وعدد كلماته، واحصل على مخطط جاهز للنسخ أو التنزيل. أداة عربية مجانية.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/outline.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="مخطط البحث — هيكل أقسامك وتوزيع الكلمات | مِعيار">
+<meta property="og:description" content="ابنِ هيكل بحثك قسمًا بقسم، وحدّد لكل قسم فكرته وعدد كلماته، واحصل على مخطط جاهز للنسخ أو التنزيل. أداة عربية مجانية.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/outline.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a><a href="store.html">المتجر</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / مخطط البحث</p>
+    <h1>مخطط البحث</h1>
+    <p>قبل أن تكتب، ارسم الهيكل: أقسام، فكرة كل قسم، وعدد الكلمات. الأداة تحسب المجموع وتخبرك إن تجاوزت الحد قبل أن تبدأ.</p>
+    <div class="panel">
+      <div class="row">
+        <div class="field" style="flex:3 1 260px"><label for="title">عنوان البحث</label><input type="text" id="title" placeholder="عنوان مؤقت للبحث"></div>
+        <div class="field" style="flex:1 1 140px"><label for="total">الحد الكلي للكلمات</label><input type="number" id="total" min="100" step="100" value="3000"></div>
+      </div>
+      <div id="sections"></div>
+      <div class="actions">
+        <button class="btn btn-soft" id="add" type="button">أضف قسمًا</button>
+        <button class="btn btn-primary" id="build" type="button">أنشئ المخطط</button>
+      </div>
+      <p class="hint" id="msg" aria-live="polite"></p>
+    </div>
+
+    <div class="panel" id="out-panel" hidden>
+      <div class="actions" style="margin-top:0">
+        <button class="btn btn-soft" id="copy" type="button">انسخ المخطط</button>
+        <button class="btn btn-soft" id="dl" type="button">نزّل ملفًا نصيًا</button>
+        <span class="hint" id="sum"></span>
+      </div>
+      <pre class="output plain" id="out" style="white-space:pre-wrap"></pre>
+    </div>
+
+    <section>
+      <h2>كيف تستخدم المخطط؟</h2>
+      <ol>
+        <li>اكتب عنوان البحث والحد الأقصى للكلمات.</li>
+        <li>أضف أقسامك (المقدمة، الإطار النظري، المنهج، النتائج، الخاتمة) واكتب تحت كل قسم فكرته بجملة.</li>
+        <li>حدّد لكل قسم عدد الكلمات المستهدف؛ الأداة تحسب المجموع وتنبّهك إن تجاوزت الحد.</li>
+        <li>احفظ المخطط معك؛ كل جلسة كتابة تبدأ منه، فلا تحتاج أن تتذكر «أين وصلت».</li>
+      </ol>
+      <div class="note">المخطط هيكل عمل لا نص. إن لم تستطع كتابة فكرة القسم في جملة واحدة، فهذا القسم يحتاج قراءة قبل الكتابة.</div>
+    </section>
+    <div class="tool-strip">
+      <a href="article-wordcount.html">دليل عدّ الكلمات</a>
+      <a href="cite.html">منسّق المراجع</a>
+      <a href="planner.html">منظم المذاكرة</a>
+      <a href="assignments.html">منظم الواجبات</a>
+      <a href="library.html">كل الأدلة</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var wrap = document.getElementById('sections'), msg = document.getElementById('msg');
+  function addSection(name, idea, words){
+    var row = document.createElement('div');
+    row.className = 'row'; row.style.marginBottom = '10px';
+    row.innerHTML = '<div class="field" style="flex:0 1 140px"><label>القسم</label><input type="text" class="s-name" value="' + (name || '') + '" placeholder="اسم القسم"></div>' +
+      '<div class="field" style="flex:2 1 200px"><label>الفكرة بجملة</label><input type="text" class="s-idea" value="' + (idea || '') + '" placeholder="ماذا يقول هذا القسم؟"></div>' +
+      '<div class="field" style="flex:0 1 110px"><label>كلمات</label><input type="number" class="s-words" value="' + (words || 0) + '" min="0"></div>' +
+      '<div class="field" style="flex:0 0 auto;align-self:flex-end"><button class="mini" type="button">حذف</button></div>';
+    row.querySelector('button').addEventListener('click', function(){ row.remove(); });
+    wrap.appendChild(row);
+  }
+  addSection('المقدمة', '', 300);
+  addSection('الإطار النظري', '', 750);
+  addSection('المنهج', '', 450);
+  addSection('النتائج والمناقشة', '', 1200);
+  addSection('الخاتمة', '', 300);
+  document.getElementById('add').addEventListener('click', function(){ addSection('', '', 0); });
+
+  function build(){
+    var title = document.getElementById('title').value.trim() || '(بلا عنوان)';
+    var total = Number(document.getElementById('total').value) || 0;
+    var rows = [].slice.call(wrap.querySelectorAll('.row'));
+    var lines = ['خطة بحث: ' + title, 'الحد الكلي للكلمات: ' + total, ''];
+    var sum = 0;
+    rows.forEach(function(r, i){
+      var n = r.querySelector('.s-name').value.trim();
+      var idea = r.querySelector('.s-idea').value.trim();
+      var w = Number(r.querySelector('.s-words').value) || 0;
+      if (!n && !idea) return;
+      sum += w;
+      lines.push((i + 1) + ') ' + (n || '(قسم بلا اسم)') + ' — ' + w + ' كلمة');
+      if (idea) lines.push('   الفكرة: ' + idea);
+    });
+    lines.push('', 'مجموع الكلمات المستهدف: ' + sum + (total ? (sum > total ? ' (يتجاوز الحد بـ ' + (sum - total) + ' كلمة)' : ' (المتبقي ' + (total - sum) + ' كلمة)') : ''));
+    document.getElementById('out').textContent = lines.join('\n');
+    document.getElementById('out-panel').hidden = false;
+    document.getElementById('sum').textContent = sum + ' كلمة موزعة على ' + rows.length + ' أقسام.';
+    msg.textContent = '';
+  }
+  document.getElementById('build').addEventListener('click', build);
+  document.getElementById('copy').addEventListener('click', function(){
+    var t = document.getElementById('out').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(function(){ msg.textContent = 'تم النسخ.'; }); }
+    else { msg.textContent = 'حدّد النص وانسخه يدويًا.'; }
+  });
+  document.getElementById('dl').addEventListener('click', function(){
+    var a = document.createElement('a');
+    a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent('\ufeff' + document.getElementById('out').textContent);
+    a.download = 'miyar-outline.txt'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>

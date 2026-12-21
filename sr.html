@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أداة المراجعة المتباعدة — جدول مراجعة لموضوعاتك | مِعيار</title>
+<meta name="description" content="أنشئ جدول مراجعة متباعدة لأي موضوع: ١ و٣ و٧ و١٤ و٣٠ يومًا، مع مراجعة قبل الامتحان. أداة عربية مجانية.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/sr.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="أداة المراجعة المتباعدة — جدول مراجعة لموضوعاتك | مِعيار">
+<meta property="og:description" content="أنشئ جدول مراجعة متباعدة لأي موضوع: ١ و٣ و٧ و١٤ و٣٠ يومًا، مع مراجعة قبل الامتحان. أداة عربية مجانية.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/sr.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a><a href="store.html">المتجر</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / المراجعة المتباعدة</p>
+    <h1>أداة المراجعة المتباعدة</h1>
+    <p>اكتب الموضوع وتاريخ البداية، وستحصل على تواريخ مراجعتك. أضف عدة موضوعات لترى الجدول الكلي مرتبًا بالتاريخ.</p>
+    <div class="panel">
+      <div class="row">
+        <div class="field" style="flex:2 1 200px"><label for="topic">الموضوع</label><input type="text" id="topic" placeholder="مثال: الفصل الثالث — التكامل"></div>
+        <div class="field" style="flex:1 1 150px"><label for="start">تاريخ البداية</label><input type="date" id="start"></div>
+        <div class="field" style="flex:1 1 150px"><label for="exam">موعد الامتحان <span class="hint">(اختياري)</span></label><input type="date" id="exam"></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="gen" type="button">أنشئ جدول المراجعة</button>
+        <button class="btn btn-soft" id="clear" type="button">مسح القائمة</button>
+        <span class="hint" id="msg" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="panel" id="out-panel" hidden>
+      <h2 style="font-size:1.1rem">جدول المراجعة</h2>
+      <div class="table-wrap">
+        <table><thead><tr><th>الموضوع</th><th>المرحلة</th><th>التاريخ</th><th>اليوم</th><th>بعد كم يوم</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+      <div class="actions">
+        <button class="btn btn-soft" id="print" type="button">طباعة</button>
+      </div>
+    </div>
+
+    <section>
+      <h2>لماذا هذه الأيام؟</h2>
+      <p>الجدول يستخدم فواصل متزايدة (١، ٣، ٧، ١٤، ٣٠ يومًا) وهي الفواصل الشائعة في المراجعة المتباعدة: كل مراجعة تُجريها بعد نسيان جزئي، فيصبح الاسترجاع جهدًا حقيقيًا ويثبت أطول.</p>
+      <ul>
+        <li>المراجعة الأولى بعد يوم: تثبيت الفهم.</li>
+        <li>الثانية بعد ثلاثة أيام: كشف الفجوات.</li>
+        <li>الثالثة بعد أسبوع: اختبار الاسترجاع الكامل.</li>
+        <li>الرابعة والخامسة: تثبيت طويل المدى.</li>
+        <li>إن أدخلت موعد الامتحان، تُضاف مراجعة قبل الامتحان بيوم، ومراجعة يوم الامتحان نفسه.</li>
+      </ul>
+      <div class="note">الجدول مقترح تعليمي، وليس قاعدة إلزامية. عدّل الفواصل حسب صعوبة المادة، واحتفظ بالجدول معك.</div>
+    </section>
+    <div class="tool-strip">
+      <a href="planner.html">منظم المذاكرة</a>
+      <a href="cards.html">البطاقات التعليمية</a>
+      <a href="habits.html">متتبع العادات</a>
+      <a href="focus.html">مؤقت التركيز</a>
+      <a href="library.html">كل الأدلة</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var msg = document.getElementById('msg'), all = [];
+  document.getElementById('start').value = MIYAR.isoDate(new Date());
+  function render(){
+    var rows = [];
+    all.forEach(function(s){
+      s.items.forEach(function(it){
+        rows.push({ topic: s.topic, kind: it.kind, date: it.date, weekday: it.weekday, day: it.day });
+      });
+    });
+    rows.sort(function(a, b){ return a.date.localeCompare(b.date); });
+    document.getElementById('rows').innerHTML = rows.map(function(r){
+      return '<tr><td>' + r.topic.replace(/[<>&]/g, '') + '</td><td>' + r.kind + '</td><td>' + r.date + '</td><td>' + r.weekday + '</td><td>' + r.day + '</td></tr>';
+    }).join('');
+    document.getElementById('out-panel').hidden = !rows.length;
+  }
+  document.getElementById('gen').addEventListener('click', function(){
+    try {
+      var s = MIYAR.spacedSchedule({
+        topic: document.getElementById('topic').value,
+        start: document.getElementById('start').value,
+        exam: document.getElementById('exam').value
+      });
+      all.push(s);
+      document.getElementById('topic').value = '';
+      msg.textContent = 'تمت إضافة «' + s.topic + '» بجدول من ' + s.items.length + ' مراجعة.';
+      render();
+    } catch(e) { msg.textContent = e.message; }
+  });
+  document.getElementById('clear').addEventListener('click', function(){ all = []; render(); msg.textContent = 'تم المسح.'; });
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+  render();
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>

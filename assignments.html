@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منظم الواجبات — مواعيد التسليم والمتبقي | مِعيار</title>
+<meta name="description" content="سجّل واجباتك ومواعيد تسليمها، واعرف المتبقي لكل واجب والمتأخر منها. أداة عربية مجانية تحفظ على جهازك.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/assignments.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="منظم الواجبات — مواعيد التسليم والمتبقي | مِعيار">
+<meta property="og:description" content="سجّل واجباتك ومواعيد تسليمها، واعرف المتبقي لكل واجب والمتأخر منها. أداة عربية مجانية تحفظ على جهازك.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/assignments.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a><a href="store.html">المتجر</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / منظم الواجبات</p>
+    <h1>منظم الواجبات</h1>
+    <p>كل واجب في سطر: المادة، آخر موعد، والأهمية. الجدول يرتب تلقائيًا بالأقرب موعدًا ويحسب المتبقي بالأيام.</p>
+    <div class="panel">
+      <div class="row">
+        <div class="field" style="flex:2 1 220px"><label for="name">الواجب</label><input type="text" id="name" placeholder="مثال: تسليم تقرير المختبر"></div>
+        <div class="field" style="flex:1 1 140px"><label for="subject">المادة</label><input type="text" id="subject" placeholder="مثال: كيمياء"></div>
+        <div class="field" style="flex:1 1 150px"><label for="due">آخر موعد</label><input type="date" id="due"></div>
+        <div class="field" style="flex:0 1 120px"><label for="prio">الأهمية</label><select id="prio"><option value="3">عالية</option><option value="2" selected>متوسطة</option><option value="1">منخفضة</option></select></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="add" type="button">أضف الواجب</button>
+        <span class="hint" id="msg" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><b id="s-open">0</b><span>واجب مفتوح</span></div>
+        <div class="stat"><b id="s-soon">0</b><span>يستحق خلال ٣ أيام</span></div>
+        <div class="stat"><b id="s-late">0</b><span>متأخر</span></div>
+        <div class="stat"><b id="s-done">0</b><span>مكتمل</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-soft" id="showdone" type="button">إظهار/إخفاء المكتمل</button>
+        <button class="btn btn-soft" id="clear" type="button">مسح الكل</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table><thead><tr><th>الواجب</th><th>المادة</th><th>آخر موعد</th><th>المتبقي</th><th>الأهمية</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <p class="hint" id="empty">لا توجد واجبات بعد.</p>
+
+    <section>
+      <h2>كيف يُرتَّب الجدول؟</h2>
+      <ul>
+        <li>الترتيب حسب آخر موعد أولًا، ثم حسب الأهمية عند تساوي الموعد.</li>
+        <li>«المتبقي» يُحسب من تاريخ اليوم: «اليوم»، «غدًا»، أو عدد الأيام.</li>
+        <li>الواجب المتأخر يظهر بخط أحمر، ويبقى في القائمة حتى تعلّمه مكتملًا.</li>
+      </ul>
+      <div class="note">البيانات محفوظة في متصفح هذا الجهاز فقط. لو كنت تستخدم جهازين، سجّل الواجبات في جهاز واحد أو استخدم <a href="planner.html">منظم المذاكرة</a> لخطة الأسبوع.</div>
+    </section>
+    <div class="tool-strip">
+      <a href="planner.html">منظم المذاكرة</a>
+      <a href="notes.html">منظم الملاحظات</a>
+      <a href="habits.html">متتبع العادات</a>
+      <a href="focus.html">مؤقت التركيز</a>
+      <a href="library.html">كل الأدلة</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var KEY = 'miyar.assignments.v1';
+  var items = [];
+  try { items = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch(e) { items = []; }
+  if (!Array.isArray(items)) items = [];
+  var msg = document.getElementById('msg'), showDone = true;
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(items)); } catch(e) { msg.textContent = 'تعذّر الحفظ.'; } }
+  function esc(s){ return String(s).replace(/[<>&"]/g, function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]; }); }
+  function daysLeft(due){ if (!due) return null; var d = new Date(due + 'T00:00:00'); var t = new Date(); t.setHours(0,0,0,0); return Math.round((d - t) / 86400000); }
+  function render(){
+    var today = MIYAR.isoDate(new Date());
+    var open = items.filter(function(i){ return !i.done; });
+    var late = open.filter(function(i){ var d = daysLeft(i.due); return d !== null && d < 0; }).length;
+    var soon = open.filter(function(i){ var d = daysLeft(i.due); return d !== null && d >= 0 && d <= 3; }).length;
+    document.getElementById('s-open').textContent = open.length.toLocaleString('ar-EG');
+    document.getElementById('s-soon').textContent = soon.toLocaleString('ar-EG');
+    document.getElementById('s-late').textContent = late.toLocaleString('ar-EG');
+    document.getElementById('s-done').textContent = items.filter(function(i){ return i.done; }).length.toLocaleString('ar-EG');
+    document.getElementById('empty').hidden = items.length > 0;
+    var list = items.slice().sort(function(a, b){
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      var da = a.due || '9999', db = b.due || '9999';
+      if (da !== db) return da < db ? -1 : 1;
+      return (b.prio || 2) - (a.prio || 2);
+    }).filter(function(i){ return showDone || !i.done; });
+    document.getElementById('rows').innerHTML = list.map(function(it){
+      var idx = items.indexOf(it), d = daysLeft(it.due);
+      var left = d === null ? '—' : d === 0 ? 'اليوم' : d === 1 ? 'غدًا' : d < 0 ? ('متأخر ' + Math.abs(d) + ' يوم') : (d + ' يوم');
+      var style = it.done ? 'opacity:.55;text-decoration:line-through' : (d !== null && d < 0 ? 'color:#B4441A;font-weight:700' : '');
+      var prio = it.prio === 3 ? 'عالية' : it.prio === 1 ? 'منخفضة' : 'متوسطة';
+      return '<tr style="' + style + '"><td>' + esc(it.name) + '</td><td>' + esc(it.subject || '—') + '</td><td>' + (it.due || '—') + '</td><td>' + left + '</td><td>' + prio + '</td>' +
+        '<td><button class="mini" data-toggle="' + idx + '">' + (it.done ? 'إرجاع' : 'تم') + '</button> <button class="mini" data-del="' + idx + '">حذف</button></td></tr>';
+    }).join('') || '<tr><td colspan="6" class="hint">لا واجبات مطابقة.</td></tr>';
+  }
+  document.getElementById('add').addEventListener('click', function(){
+    var n = document.getElementById('name').value.trim();
+    if (!n) { msg.textContent = 'اكتب اسم الواجب.'; return; }
+    items.push({ name: n, subject: document.getElementById('subject').value.trim(), due: document.getElementById('due').value, prio: +document.getElementById('prio').value, done: false });
+    save();
+    document.getElementById('name').value = '';
+    msg.textContent = 'تمت الإضافة.'; render();
+  });
+  document.getElementById('rows').addEventListener('click', function(e){
+    var t = e.target;
+    if (t.dataset.toggle !== undefined) { var i = +t.dataset.toggle; items[i].done = !items[i].done; save(); render(); }
+    if (t.dataset.del !== undefined) { var j = +t.dataset.del; if (confirm('حذف هذا الواجب؟')) { items.splice(j, 1); save(); render(); } }
+  });
+  document.getElementById('showdone').addEventListener('click', function(){ showDone = !showDone; render(); });
+  document.getElementById('clear').addEventListener('click', function(){ if (items.length && confirm('مسح كل الواجبات؟')) { items = []; save(); render(); } });
+  render();
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>

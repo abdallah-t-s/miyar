@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة التقدم الدراسي — كم أنجزت من المنهج | مِعيار</title>
+<meta name="description" content="احسب نسبة ما أنجزته من كل مادة موزونًا بعدد الوحدات، مع شريط تقدم لكل مادة والنسبة الكلية. أداة عربية مجانية.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/progress.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="حاسبة التقدم الدراسي — كم أنجزت من المنهج | مِعيار">
+<meta property="og:description" content="احسب نسبة ما أنجزته من كل مادة موزونًا بعدد الوحدات، مع شريط تقدم لكل مادة والنسبة الكلية. أداة عربية مجانية.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/progress.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a><a href="store.html">المتجر</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / حاسبة التقدم</p>
+    <h1>حاسبة التقدم الدراسي</h1>
+    <p>أدخل لكل مادة عدد الوحدات الكلي وما أنجزته منها، لتعرف أين أنت فعلًا قبل الامتحان، لا ما تشعر به.</p>
+    <div class="panel">
+      <div id="subjects"></div>
+      <div class="actions">
+        <button class="btn btn-soft" id="add" type="button">أضف مادة</button>
+        <button class="btn btn-primary" id="calc" type="button">احسب التقدم</button>
+      </div>
+      <p class="hint" id="msg" aria-live="polite"></p>
+    </div>
+
+    <div class="panel" id="out-panel" hidden>
+      <div class="stats">
+        <div class="stat"><b id="s-percent">0٪</b><span>التقدم الكلي</span></div>
+        <div class="stat"><b id="s-done">0</b><span>وحدات مكتملة</span></div>
+        <div class="stat"><b id="s-total">0</b><span>إجمالي الوحدات</span></div>
+        <div class="stat"><b id="s-left">0</b><span>المتبقي</span></div>
+      </div>
+      <div id="bars" style="margin-top:14px"></div>
+    </div>
+
+    <section>
+      <h2>كيف تُحسب النسبة؟</h2>
+      <p>النسبة الكلية = مجموع الوحدات المكتملة ÷ مجموع الوحدات الكلية × ١٠٠، أي أن كل مادة تُوزَن بعدد وحداتها لا بالتساوي. مادة فيها ١٢ فصلًا لا تساوي مادة فيها ٤ فصول.</p>
+      <div class="note">البيانات لا تُحفظ بعد إغلاق الصفحة. استخدم الأداة في جلسة مراجعة واحدة، أو اكتب الأرقام في <a href="notes.html">منظم الملاحظات</a> للاحتفاظ بها.</div>
+    </section>
+    <div class="tool-strip">
+      <a href="planner.html">منظم المذاكرة</a>
+      <a href="timetable.html">جدول الدراسة</a>
+      <a href="cards.html">البطاقات التعليمية</a>
+      <a href="habits.html">متتبع العادات</a>
+      <a href="library.html">كل الأدلة</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var wrap = document.getElementById('subjects'), msg = document.getElementById('msg');
+  function addRow(name, total, done){
+    var row = document.createElement('div');
+    row.className = 'row'; row.style.marginBottom = '10px';
+    row.innerHTML = '<div class="field" style="flex:2 1 200px"><label>المادة</label><input type="text" class="s-name" value="' + (name || '') + '" placeholder="اسم المادة"></div>' +
+      '<div class="field" style="flex:0 1 130px"><label>عدد الوحدات</label><input type="number" class="s-total" min="0" value="' + (total || 0) + '"></div>' +
+      '<div class="field" style="flex:0 1 130px"><label>أُنجز منها</label><input type="number" class="s-done" min="0" value="' + (done || 0) + '"></div>' +
+      '<div class="field" style="flex:0 0 auto;align-self:flex-end"><button class="mini" type="button">حذف</button></div>';
+    row.querySelector('button').addEventListener('click', function(){ row.remove(); });
+    wrap.appendChild(row);
+  }
+  addRow('', 0, 0);
+  document.getElementById('add').addEventListener('click', function(){ addRow('', 0, 0); });
+  document.getElementById('calc').addEventListener('click', function(){
+    var rows = [].slice.call(wrap.querySelectorAll('.row')).map(function(r){
+      return { name: r.querySelector('.s-name').value.trim() || '(بلا اسم)', total: +r.querySelector('.s-total').value || 0, done: +r.querySelector('.s-done').value || 0 };
+    }).filter(function(r){ return r.total > 0; });
+    if (!rows.length) { msg.textContent = 'أضف مادة واحدة على الأقل بعدد وحدات.'; return; }
+    var p = MIYAR.studyProgress(rows);
+    document.getElementById('out-panel').hidden = false;
+    document.getElementById('s-percent').textContent = p.percent + '٪';
+    document.getElementById('s-done').textContent = p.done.toLocaleString('ar-EG');
+    document.getElementById('s-total').textContent = p.total.toLocaleString('ar-EG');
+    document.getElementById('s-left').textContent = p.remaining.toLocaleString('ar-EG');
+    document.getElementById('bars').innerHTML = rows.map(function(r){
+      var pct = r.total ? Math.min(100, Math.round(Math.min(r.done, r.total) / r.total * 100)) : 0;
+      return '<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:.95rem"><strong>' + r.name.replace(/[<>&]/g, '') + '</strong><span>' + pct + '٪ · ' + Math.min(r.done, r.total) + '/' + r.total + '</span></div>' +
+        '<div style="background:#EEF0FE;border-radius:999px;height:10px;margin-top:6px;overflow:hidden"><div style="width:' + pct + '%;height:100%;background:linear-gradient(90deg,#6C4CF1,#2FA8E8)"></div></div></div>';
+    }).join('');
+    msg.textContent = '';
+  });
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>

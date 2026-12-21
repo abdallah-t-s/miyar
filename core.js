@@ -548,10 +548,172 @@
     return streak;
   }
 
+
+  /* ---------- مولد الاختبارات ---------- */
+  function generateQuiz(text, opts) {
+    opts = opts || {};
+    var count = Math.max(1, Math.min(30, parseInt(opts.count, 10) || 10));
+    var sentences = String(text || '').replace(/\s+/g, ' ').split(/[.!?؟…]+/)
+      .map(function (s) { return s.trim(); })
+      .filter(function (s) { return s.split(' ').length >= 6; });
+    var qs = [];
+    var seen = {};
+    for (var i = 0; i < sentences.length && qs.length < count; i++) {
+      var words = sentences[i].split(' ');
+      var best = -1, bestLen = 0;
+      for (var j = 0; j < words.length; j++) {
+        var w = normalizeWord(words[j]);
+        if (w.length > bestLen && w.length >= 4 && !STOPWORDS.includes(w.toLowerCase())) { bestLen = w.length; best = j; }
+      }
+      if (best === -1) continue;
+      var answer = normalizeWord(words[best]);
+      if (seen[answer]) continue;
+      seen[answer] = true;
+      var blanked = words.slice();
+      blanked[best] = '______';
+      qs.push({ question: blanked.join(' '), answer: answer });
+    }
+    return { questions: qs, usedSentences: sentences.length };
+  }
+
+  /* ---------- تكرار الكلمات ---------- */
+  function wordFrequency(text, opts) {
+    opts = opts || {};
+    var minLen = Math.max(1, parseInt(opts.minLength, 10) || 2);
+    var skipStop = opts.skipStopwords !== false;
+    var words = tokenize(text);
+    var map = Object.create(null);
+    var total = 0;
+    words.forEach(function (w) {
+      var clean = normalizeWord(w).replace(AR_DIACRITICS, '');
+      if (!clean || clean.length < minLen) return;
+      if (skipStop && STOPWORDS.indexOf(clean.toLowerCase()) !== -1) return;
+      map[clean] = (map[clean] || 0) + 1;
+      total++;
+    });
+    var list = Object.keys(map).map(function (k) { return { word: k, count: map[k] }; })
+      .sort(function (a, b) { return b.count - a.count || a.word.localeCompare(b.word, 'ar'); });
+    return { list: list, totalWords: total, unique: list.length, allWords: words.length };
+  }
+
+  /* ---------- تقسيم النصوص ---------- */
+  function splitText(text, mode, size) {
+    var t = String(text || '').trim();
+    size = Math.max(1, parseInt(size, 10) || 500);
+    if (!t) return [];
+    var chunks = [];
+    if (mode === 'words') {
+      var w = tokenize(t);
+      for (var i = 0; i < w.length; i += size) chunks.push(w.slice(i, i + size).join(' '));
+    } else if (mode === 'paragraphs') {
+      var ps = t.split(/\n\s*\n/).filter(function (p) { return p.trim(); });
+      for (var j = 0; j < ps.length; j += size) chunks.push(ps.slice(j, j + size).join('\n\n'));
+    } else {
+      var charsArr = Array.from(t);
+      for (var k = 0; k < charsArr.length; k += size) chunks.push(charsArr.slice(k, k + size).join(''));
+    }
+    return chunks;
+  }
+
+  /* ---------- التقدم الدراسي ---------- */
+  function studyProgress(items) {
+    var total = 0, done = 0;
+    items.forEach(function (it) {
+      total += Math.max(0, Number(it.total) || 0);
+      done += Math.min(Number(it.done) || 0, Math.max(0, Number(it.total) || 0));
+    });
+    return { total: total, done: done, remaining: Math.max(0, total - done), percent: total ? Math.round(done / total * 100) : 0 };
+  }
+
+  /* ---------- المراجعة المتباعدة ---------- */
+  function spacedSchedule(opts) {
+    var topic = String(opts.topic || '').trim();
+    if (!topic) throw new Error('اكتب اسم الموضوع');
+    var start = parseDate(opts.start || isoDate(new Date()));
+    var offsets = (opts.offsets && opts.offsets.length ? opts.offsets : [1, 3, 7, 14, 30]);
+    var exam = opts.exam ? parseDate(opts.exam) : null;
+    var out = offsets.map(function (d) {
+      var dt = new Date(start.getTime() + d * 86400000);
+      return { day: d, date: isoDate(dt), weekday: DAY_NAMES[dt.getDay()], kind: 'مراجعة' };
+    });
+    if (exam && exam > start) {
+      var before = new Date(exam.getTime() - 86400000);
+      if (before > start) out.push({ day: Math.round((before - start) / 86400000), date: isoDate(before), weekday: DAY_NAMES[before.getDay()], kind: 'مراجعة قبل الامتحان' });
+      out.push({ day: Math.round((exam - start) / 86400000), date: isoDate(exam), weekday: DAY_NAMES[exam.getDay()], kind: 'يوم الامتحان' });
+    }
+    out.sort(function (a, b) { return a.date.localeCompare(b.date); });
+    return { topic: topic, items: out };
+  }
+
+  /* ---------- حاسبة تعبيرات آمنة ---------- */
+  function evalExpression(expr) {
+    var s = String(expr || '').replace(/[×xX]/g, '*').replace(/÷/g, '/').replace(/[،,]/g, '').replace(/\s+/g, '');
+    if (!s) throw new Error('اكتب عملية حسابية');
+    if (!/^[0-9+\-*/^().%]+$/.test(s)) throw new Error('رموز غير مسموحة — استخدم أرقامًا و + - * / ^ ( ) فقط');
+    var tokens = s.match(/(\d+\.?\d*|\.\d+|[+\-*/^()%])/g) || [];
+    var out = [], ops = [];
+    var prec = { '+': 1, '-': 1, '*': 2, '/': 2, '%': 2, '^': 3 };
+    var rightAssoc = { '^': true };
+    function apply() {
+      var op = ops.pop();
+      var b = out.pop(), a = out.pop();
+      if (a === undefined || b === undefined) throw new Error('عملية غير مكتملة');
+      switch (op) {
+        case '+': out.push(a + b); break;
+        case '-': out.push(a - b); break;
+        case '*': out.push(a * b); break;
+        case '/': if (b === 0) throw new Error('القسمة على صفر'); out.push(a / b); break;
+        case '%': if (b === 0) throw new Error('القسمة على صفر'); out.push(a % b); break;
+        case '^': out.push(Math.pow(a, b)); break;
+      }
+    }
+    var prevType = 'start';
+    tokens.forEach(function (t) {
+      if (/^[\d.]/.test(t)) { out.push(parseFloat(t)); prevType = 'num'; return; }
+      if (t === '(') { ops.push(t); prevType = 'open'; return; }
+      if (t === ')') {
+        while (ops.length && ops[ops.length - 1] !== '(') apply();
+        if (ops.pop() !== '(') throw new Error('أقواس غير متوازنة');
+        prevType = 'close'; return;
+      }
+      // unary minus
+      if (t === '-' && (prevType === 'start' || prevType === 'op' || prevType === 'open')) { out.push(0); }
+      while (ops.length && ops[ops.length - 1] !== '(' &&
+        (prec[ops[ops.length - 1]] > prec[t] || (prec[ops[ops.length - 1]] === prec[t] && !rightAssoc[t]))) apply();
+      ops.push(t); prevType = 'op';
+    });
+    while (ops.length) { if (ops[ops.length - 1] === '(') throw new Error('أقواس غير متوازنة'); apply(); }
+    if (out.length !== 1) throw new Error('تعبير غير صالح');
+    var v = out[0];
+    if (!isFinite(v)) throw new Error('الناتج غير معرّف');
+    return round(v, 10);
+  }
+
+  /* ---------- حاسبة الوقت ---------- */
+  function parseDuration(str) {
+    var m = String(str || '').trim().match(/^(-)?(\d+):([0-5]?\d)(?::([0-5]?\d))?$/);
+    if (!m) throw new Error('صيغة غير صحيحة — استخدم س:د أو س:د:ث');
+    var sign = m[1] ? -1 : 1;
+    var h = parseInt(m[2], 10), mi = parseInt(m[3], 10), se = m[4] ? parseInt(m[4], 10) : 0;
+    return sign * (h * 3600 + mi * 60 + se);
+  }
+  function formatDuration(totalSeconds) {
+    var sign = totalSeconds < 0 ? '-' : '';
+    var s = Math.abs(Math.round(totalSeconds));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return sign + h + ':' + String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+  function sumDurations(list) {
+    return list.reduce(function (acc, v) { return acc + parseDuration(v); }, 0);
+  }
+
   var api = {
     countText: countText, analyzeChars: analyzeChars, convertUnit: convertUnit, UNITS: UNITS,
     formatCitation: formatCitation, planSchedule: planSchedule, cardStats: cardStats, shuffle: shuffle,
     cleanText: cleanText, diffTexts: diffTexts, convertCase: convertCase,
+    generateQuiz: generateQuiz, wordFrequency: wordFrequency, splitText: splitText,
+    studyProgress: studyProgress, spacedSchedule: spacedSchedule, evalExpression: evalExpression,
+    parseDuration: parseDuration, formatDuration: formatDuration, sumDurations: sumDurations,
     percentOf: percentOf, percentShare: percentShare, percentChange: percentChange, percentAdjust: percentAdjust,
     dateDiff: dateDiff, addDaysTo: addDaysTo, habitStreak: habitStreak,
     formatNumber: formatNumber, round: round, isoDate: isoDate, DAY_NAMES: DAY_NAMES
