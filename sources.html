@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منظم المصادر — سجّل كل مصدر مرة واحدة واستخدمه في الكتابة | مِعيار</title>
+<meta name="description" content="أداة لتنظيم مصادر البحث: النوع والمؤلف والسنة والعنوان والملاحظة، مع بحث وتصدير CSV وحفظ في المتصفح.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/sources.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="منظم المصادر — سجّل كل مصدر مرة واحدة واستخدمه في الكتابة | مِعيار">
+<meta property="og:description" content="أداة لتنظيم مصادر البحث: النوع والمؤلف والسنة والعنوان والملاحظة، مع بحث وتصدير CSV وحفظ في المتصفح.">
+<meta property="og:url" href="https://abdallah-t-s.github.io/miyar/sources.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D9%85%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a><a href="path.html">المسارات</a><a href="store.html">المتجر</a><a href="search.html">بحث</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / منظم المصادر</p>
+    <h1>منظم المصادر</h1>
+    <p>المصدر الذي تقرأه اليوم وتنساه بعد أسبوعين هو وقت ضائع. سجّل كل مصدر في لحظته: من كتبه، متى، ماذا ستستخدم منه، وأين وصلت فيه. الجدول يُحفظ في متصفحك ويُصدَّر إلى Excel.</p>
+    <div class="panel">
+      <div class="row">
+        <div class="field"><label for="s-author">المؤلف</label><input id="s-author" type="text" placeholder="اسم عائلة، اسم أول"></div>
+        <div class="field"><label for="s-year">السنة</label><input id="s-year" type="number" placeholder="2024" min="1800" max="2100"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="s-title">العنوان</label><input id="s-title" type="text" placeholder="عنوان الكتاب أو المقال"></div>
+        <div class="field"><label for="s-type">النوع</label>
+          <select id="s-type">
+            <option>كتاب</option><option>مقال محكّم</option><option>موقع</option><option>تقرير</option><option>أطروحة</option><option>مقابلة</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="s-note">ما ستستخدمه منه</label><input id="s-note" type="text" placeholder="الفكرة أو الاقتباس الذي سأستخدمه"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="s-add" type="button">أضف المصدر</button>
+        <button class="btn btn-soft" id="s-csv" type="button">صدّر CSV</button>
+        <span class="hint" id="s-msg" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="row">
+        <div class="field"><label for="s-q">ابحث في المصادر</label><input id="s-q" type="search" placeholder="اسم أو عنوان أو ملاحظة"></div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>#</th><th>المؤلف</th><th>السنة</th><th>العنوان</th><th>النوع</th><th>الملاحظة</th><th></th></tr></thead>
+        <tbody id="s-body"></tbody></table>
+      </div>
+      <p class="hint" id="s-count"></p>
+    </div>
+    <div class="note">الأداة تنظم المصادر ولا تولّد الاستشهاد بصيغته. لتوليد الصيغة استخدم <a href="cite.html">منسّق المراجع</a>.</div>
+    <div class="tool-strip">
+      <a href="cite.html">منسّق المراجع</a>
+      <a href="notes.html">منظم الملاحظات</a>
+      <a href="words-plan.html">توزيع الكلمات</a>
+      <a href="path-research.html">مسار البحث</a>
+      <a href="library.html">المكتبة</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var KEY = 'miyar.sources.v1';
+  var list = [];
+  try { list = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch(e) { list = []; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(list)); } catch(e) {} }
+  function esc(s){ return String(s || '').replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+  function paint(){
+    var q = (document.getElementById('s-q').value || '').trim().toLowerCase();
+    var rows = list.filter(function(x){ return !q || (x.a + ' ' + x.t + ' ' + x.n).toLowerCase().indexOf(q) > -1; });
+    var tb = document.getElementById('s-body');
+    tb.innerHTML = rows.map(function(x){
+      var i = list.indexOf(x);
+      return '<tr><td>' + (i+1) + '</td><td>' + esc(x.a) + '</td><td>' + esc(x.y) + '</td><td>' + esc(x.t) + '</td><td>' + esc(x.ty) + '</td><td>' + esc(x.n) + '</td><td><button class="btn btn-soft" data-del="' + i + '" type="button" style="padding:4px 8px">حذف</button></td></tr>';
+    }).join('') || '<tr><td colspan="7">لا مصادر بعد.</td></tr>';
+    document.getElementById('s-count').textContent = 'المعروض: ' + rows.length + ' من ' + list.length + ' مصدرًا.';
+    tb.querySelectorAll('[data-del]').forEach(function(b){
+      b.addEventListener('click', function(){ list.splice(+b.dataset.del, 1); save(); paint(); });
+    });
+  }
+  document.getElementById('s-add').addEventListener('click', function(){
+    var a = document.getElementById('s-author').value.trim();
+    var t = document.getElementById('s-title').value.trim();
+    if (!a || !t) { document.getElementById('s-msg').textContent = 'المؤلف والعنوان مطلوبان.'; return; }
+    list.push({a: a, y: document.getElementById('s-year').value.trim(), t: t, ty: document.getElementById('s-type').value, n: document.getElementById('s-note').value.trim()});
+    save(); paint();
+    document.getElementById('s-msg').textContent = 'أُضيف.';
+    ['s-author','s-year','s-title','s-note'].forEach(function(id){ document.getElementById(id).value = ''; });
+  });
+  document.getElementById('s-q').addEventListener('input', paint);
+  document.getElementById('s-csv').addEventListener('click', function(){
+    var csv = '\uFEFF' + 'المؤلف,السنة,العنوان,النوع,الملاحظة\n' + list.map(function(x){ return [x.a, x.y, x.t, x.ty, x.n].map(function(v){ return '"' + String(v||'').replace(/"/g,'""') + '"'; }).join(','); }).join('\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+    a.download = 'miyar-sources.csv'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+  paint();
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>
