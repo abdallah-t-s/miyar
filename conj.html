@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مصرف الأفعال الألمانية — حاضر وماضٍ لاثني عشر فعلًا أساسيًا | مِعيار</title>
+<meta name="description" content="أداة تصريف الأفعال الألمانية: اختر الفعل والزمن لتظهر جدول التصريف مع الضمائر الستة ومثال، ثم انسخ الجدول.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/conj.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="مصرف الأفعال الألمانية — حاضر وماضٍ لاثني عشر فعلًا أساسيًا | مِعيار">
+<meta property="og:description" content="أداة تصريف الأفعال الألمانية: اختر الفعل والزمن لتظهر جدول التصريف مع الضمائر الستة ومثال، ثم انسخ الجدول.">
+<meta property="og:url" href="https://abdallah-t-s.github.io/miyar/conj.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D9%85%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a><a href="path.html">المسارات</a><a href="store.html">المتجر</a><a href="search.html">بحث</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / مصرف الأفعال</p>
+    <h1>مصرف الأفعال الألمانية</h1>
+    <p>التصريف في الألمانية يتغيّر مع كل ضمير، ويُستثنى من ذلك بعض الأفعال القوية. اختر فعلًا وزمنًا لترى الجدول كاملًا مع مثال، ثم انسخه إلى ملاحظاتك.</p>
+    <div class="panel">
+      <label for="c-verb" style="font-weight:700">الفعل</label>
+      <select id="c-verb" style="width:100%;padding:10px;border-radius:10px;border:1px solid #C9D3E8;margin:8px 0 14px"></select>
+      <label for="c-tense" style="font-weight:700">الزمن</label>
+      <select id="c-tense" style="width:100%;padding:10px;border-radius:10px;border:1px solid #C9D3E8;margin:8px 0 14px">
+        <option value="p">الحاضر — Präsens</option>
+        <option value="pr">الماضي البسيط — Präteritum</option>
+      </select>
+      <p class="hint" id="c-ex"></p>
+    </div>
+    <section class="panel">
+      <div class="table-wrap"><table>
+        <thead><tr><th>الضمير</th><th>التصريف</th></tr></thead>
+        <tbody id="c-body"></tbody>
+      </table></div>
+      <p><button class="btn btn-soft" id="c-copy" type="button">انسخ الجدول</button> <span class="hint" id="c-ok"></span></p>
+    </section>
+    <div class="note">الماضي البسيط (Präteritum) يُستخدم في الكتابة أكثر من الكلام. في الكلام اليومي يُستخدم الماضي التام (Perfekt)، وهو غير مضاف هنا لأنه يحتاج فعلًا مساعدًا: haben أو sein.</div>
+    <div class="tool-strip">
+      <a href="cards.html">البطاقات التعليمية</a>
+      <a href="gender.html">مدرب أدوات التعريف</a>
+      <a href="path-german.html">مسار الألمانية</a>
+      <a href="product-german-beginners.html">حزمة الألمانية</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var VERBS = [{"v": "sein", "ar": "يكون", "p": ["bin", "bist", "ist", "sind", "seid", "sind"], "pr": ["war", "warst", "war", "waren", "wart", "waren"], "ex": "Ich bin Student. — أنا طالب."}, {"v": "haben", "ar": "يملك", "p": ["habe", "hast", "hat", "haben", "habt", "haben"], "pr": ["hatte", "hattest", "hatte", "hatten", "hattet", "hatten"], "ex": "Ich habe Zeit. — عندي وقت."}, {"v": "gehen", "ar": "يذهب", "p": ["gehe", "gehst", "geht", "gehen", "geht", "gehen"], "pr": ["ging", "gingst", "ging", "gingen", "gingt", "gingen"], "ex": "Ich gehe nach Hause. — أذهب إلى البيت."}, {"v": "kommen", "ar": "يأتي", "p": ["komme", "kommst", "kommt", "kommen", "kommt", "kommen"], "pr": ["kam", "kamst", "kam", "kamen", "kamt", "kamen"], "ex": "Er kommt morgen. — هو يأتي غدًا."}, {"v": "machen", "ar": "يفعل/يصنع", "p": ["mache", "machst", "macht", "machen", "macht", "machen"], "pr": ["machte", "machtest", "machte", "machten", "machtet", "machten"], "ex": "Was machst du؟ — ماذا تفعل؟"}, {"v": "sprechen", "ar": "يتكلم", "p": ["spreche", "sprichst", "spricht", "sprechen", "sprecht", "sprechen"], "pr": ["sprach", "sprachst", "sprach", "sprachen", "spracht", "sprachen"], "ex": "Sprichst du Deutsch؟ — هل تتكلم الألمانية؟"}, {"v": "lesen", "ar": "يقرأ", "p": ["lese", "liest", "liest", "lesen", "lest", "lesen"], "pr": ["las", "last", "las", "lasen", "last", "lasen"], "ex": "Sie liest ein Buch. — هي تقرأ كتابًا."}, {"v": "schreiben", "ar": "يكتب", "p": ["schreibe", "schreibst", "schreibt", "schreiben", "schreibt", "schreiben"], "pr": ["schrieb", "schriebst", "schrieb", "schrieben", "schriebt", "schrieben"], "ex": "Ich schreibe eine E-Mail. — أكتب بريدًا."}, {"v": "trinken", "ar": "يشرب", "p": ["trinke", "trinkst", "trinkt", "trinken", "trinkt", "trinken"], "pr": ["trank", "trankst", "trank", "tranken", "trankt", "tranken"], "ex": "Ich trinke Kaffee. — أشرب قهوة."}, {"v": "arbeiten", "ar": "يعمل", "p": ["arbeite", "arbeitest", "arbeitet", "arbeiten", "arbeitet", "arbeiten"], "pr": ["arbeitete", "arbeitetest", "arbeitete", "arbeiteten", "arbeitetet", "arbeiteten"], "ex": "Ich arbeite heute. — أعمل اليوم."}, {"v": "fahren", "ar": "يسافر/يسوق", "p": ["fahre", "fährst", "fährt", "fahren", "fahrt", "fahren"], "pr": ["fuhr", "fuhrst", "fuhr", "fuhren", "fuhrt", "fuhren"], "ex": "Er fährt nach Berlin. — هو يسافر إلى برلين."}, {"v": "wohnen", "ar": "يسكن", "p": ["wohne", "wohnst", "wohnt", "wohnen", "wohnt", "wohnen"], "pr": ["wohnte", "wohntest", "wohnte", "wohnten", "wohntet", "wohnten"], "ex": "Ich wohne in Kairo. — أسكن في القاهرة."}];
+  var PRON = ['ich','du','er/sie/es','wir','ihr','sie/Sie'];
+  var sel = document.getElementById('c-verb');
+  VERBS.forEach(function(x, k){ var o = document.createElement('option'); o.value = k; o.textContent = x.v + ' — ' + x.ar; sel.appendChild(o); });
+  function paint(){
+    var v = VERBS[+sel.value], t = document.getElementById('c-tense').value;
+    var forms = t === 'p' ? v.p : v.pr;
+    var tb = document.getElementById('c-body');
+    tb.innerHTML = '';
+    PRON.forEach(function(p, k){
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + p + '</td><td style="font-weight:700">' + forms[k] + '</td>';
+      tb.appendChild(tr);
+    });
+    document.getElementById('c-ex').textContent = 'مثال: ' + v.ex;
+    document.getElementById('c-ok').textContent = '';
+  }
+  sel.addEventListener('change', paint);
+  document.getElementById('c-tense').addEventListener('change', paint);
+  document.getElementById('c-copy').addEventListener('click', function(){
+    var v = VERBS[+sel.value], t = document.getElementById('c-tense').value;
+    var forms = t === 'p' ? v.p : v.pr;
+    var txt = v.v + ' (' + (t === 'p' ? 'Präsens' : 'Präteritum') + ')\n' + PRON.map(function(p,k){ return p + ' ' + forms[k]; }).join('\n');
+    navigator.clipboard.writeText(txt).then(function(){ document.getElementById('c-ok').textContent = 'اتنسخ.'; })
+      .catch(function(){ document.getElementById('c-ok').textContent = 'المتصفح منع النسخ — حدّد النص وانسخه يدويًا.'; });
+  });
+  paint();
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>
