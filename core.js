@@ -729,6 +729,6 @@
   if (!f) return;
   var d = document.createElement('div');
   d.style.cssText = 'flex-basis:100%;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:.88rem';
-  d.innerHTML = '<a href="about.html">عن الموقع</a> · <a href="contact.html">التواصل</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a> · <a href="refund.html">سياسة الاسترداد</a> · <a href="https://github.com/abdallah-t-s/miyar" rel="noopener">المستودع</a>';
+  d.innerHTML = '<a href="topics.html">التصنيفات</a> · <a href="about.html">عن الموقع</a> · <a href="contact.html">التواصل</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a> · <a href="refund.html">سياسة الاسترداد</a> · <a href="https://github.com/abdallah-t-s/miyar" rel="noopener">المستودع</a>';
   f.appendChild(d);
 })();
