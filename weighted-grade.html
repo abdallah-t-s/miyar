@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرجة الموزونة — احسب نتيجتك وما تحتاجه في الامتحان | مِعيار</title>
+<meta name="description" content="أداة لحساب الدرجة النهائية من مكوّنات بأوزان مختلفة، وحساب الدرجة المطلوبة في الامتحان للوصول إلى هدفك.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/weighted-grade.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="الدرجة الموزونة — احسب نتيجتك وما تحتاجه في الامتحان | مِعيار">
+<meta property="og:description" content="أداة لحساب الدرجة النهائية من مكوّنات بأوزان مختلفة، وحساب الدرجة المطلوبة في الامتحان للوصول إلى هدفك.">
+<meta property="og:url" href="https://abdallah-t-s.github.io/miyar/weighted-grade.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D9%85%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a><a href="path.html">المسارات</a><a href="store.html">المتجر</a><a href="search.html">بحث</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / الدرجة الموزونة</p>
+    <h1>الدرجة الموزونة وما تحتاجه في الامتحان</h1>
+    <p>كل كلية توزّع الدرجات بطريقتها، لكن الحساب واحد: مجموع (درجتك × وزن المكوّن). هنا تدخل مكوّناتك وأوزانها، فتعرف نتيجتك الحالية، والدرجة التي تحتاجها في الامتحان النهائي للوصول إلى هدفك.</p>
+    <div class="panel">
+      <div class="row">
+        <div class="field"><label for="w-name">المكوّن</label><input id="w-name" type="text" placeholder="مثال: أعمال السنة"></div>
+        <div class="field"><label for="w-grade">درجتك (من ١٠٠)</label><input id="w-grade" type="number" min="0" max="100" step="0.5" placeholder="80"></div>
+        <div class="field"><label for="w-weight">الوزن ٪</label><input id="w-weight" type="number" min="0" max="100" step="0.5" placeholder="30"></div>
+        <div class="field" style="flex:0 0 auto;align-self:flex-end"><button class="btn btn-primary" id="w-add" type="button">أضف مكوّنًا</button></div>
+      </div>
+      <p class="hint" id="w-msg" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <div class="table-wrap"><table>
+        <thead><tr><th>المكوّن</th><th>الدرجة</th><th>الوزن</th><th>المساهمة</th><th></th></tr></thead>
+        <tbody id="w-body"></tbody>
+      </table></div>
+      <p id="w-sum" style="font-weight:700;margin-top:12px"></p>
+    </div>
+    <div class="panel">
+      <h2 style="font-size:1.15rem">ما أحتاجه في الامتحان؟</h2>
+      <div class="row">
+        <div class="field"><label for="w-target">الدرجة النهائية التي أريدها (من ١٠٠)</label><input id="w-target" type="number" min="0" max="100" step="0.5" value="80"></div>
+        <div class="field"><label for="w-examw">وزن الامتحان ٪</label><input id="w-examw" type="number" min="0" max="100" step="0.5" placeholder="40"></div>
+      </div>
+      <p id="w-need" style="font-weight:700"></p>
+    </div>
+    <div class="note">الأنظمة تختلف: بعض الكليات تحسب من ١٠٠ وبعضها بمعدل تراكمي، وبعضها يضع درجة نجاح دنيا لكل مكوّن. الأداة تحسب بالمعادلة الموزونة فقط؛ راجع لائحة كليتك للتأكيد.</div>
+    <div class="tool-strip">
+      <a href="calc.html">الحاسبة</a>
+      <a href="article-percentages.html">دليل النسب</a>
+      <a href="progress.html">لوحة التقدم</a>
+      <a href="assignments.html">متتبع المهام</a>
+      <a href="library.html">المكتبة</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var KEY = 'miyar.grade.v1';
+  var rows = [];
+  try { rows = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch(e) { rows = []; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch(e) {} }
+  function esc(s){ return String(s||'').replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+  function paint(){
+    var tb = document.getElementById('w-body');
+    var totalW = 0, contrib = 0;
+    tb.innerHTML = rows.map(function(x, i){
+      var c = (+x.g || 0) * (+x.wt || 0) / 100;
+      totalW += (+x.wt || 0); contrib += c;
+      return '<tr><td>' + esc(x.n) + '</td><td>' + x.g + '</td><td>' + x.wt + '٪</td><td>' + c.toFixed(1) + '</td><td><button class="btn btn-soft" data-del="' + i + '" type="button" style="padding:4px 8px">حذف</button></td></tr>';
+    }).join('') || '<tr><td colspan="5">لا مكوّنات بعد.</td></tr>';
+    var sum = document.getElementById('w-sum');
+    sum.textContent = 'مجموع الأوزان: ' + totalW + '٪ · المساهمة الحالية: ' + contrib.toFixed(1) + ' من ١٠٠';
+    sum.style.color = totalW > 100 ? '#B4441A' : '#0F1B33';
+    if (totalW > 100) sum.textContent += ' — الأوزان تتجاوز ١٠٠٪، راجعها.';
+    var target = +document.getElementById('w-target').value || 0;
+    var examW = +document.getElementById('w-examw').value || 0;
+    var need = document.getElementById('w-need');
+    if (examW > 0) {
+      var required = (target - contrib) / examW * 100;
+      if (required <= 0) { need.textContent = 'وصلت لهدفك قبل الامتحان — أي درجة في الامتحان تكفي.'; need.style.color = '#1B7A45'; }
+      else if (required > 100) { need.textContent = 'تحتاج ' + required.toFixed(1) + '٪ في الامتحان، وهو أعلى من ١٠٠ — الهدف غير ممكن بالدرجات الحالية. راجع هدفك.'; need.style.color = '#B4441A'; }
+      else { need.textContent = 'تحتاج ' + required.toFixed(1) + '٪ في الامتحان للوصول إلى ' + target + '.'; need.style.color = '#0F1B33'; }
+    } else need.textContent = 'أدخل وزن الامتحان لحساب المطلوب.';
+    tb.querySelectorAll('[data-del]').forEach(function(b){ b.addEventListener('click', function(){ rows.splice(+b.dataset.del, 1); save(); paint(); }); });
+  }
+  document.getElementById('w-add').addEventListener('click', function(){
+    var n = document.getElementById('w-name').value.trim();
+    var g = +document.getElementById('w-grade').value;
+    var wt = +document.getElementById('w-weight').value;
+    if (!n || isNaN(g) || isNaN(wt)) { document.getElementById('w-msg').textContent = 'املأ الاسم والدرجة والوزن.'; return; }
+    rows.push({n: n, g: g, wt: wt}); save(); paint();
+    ['w-name','w-grade','w-weight'].forEach(function(id){ document.getElementById(id).value = ''; });
+    document.getElementById('w-msg').textContent = 'أُضيف.';
+  });
+  document.getElementById('w-target').addEventListener('input', paint);
+  document.getElementById('w-examw').addEventListener('input', paint);
+  paint();
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>
