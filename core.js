@@ -410,9 +410,150 @@
     return a;
   }
 
+
+  /* ---------- منظّف النصوص ---------- */
+  var BIDI = /[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
+
+  function cleanText(text, opts) {
+    opts = opts || {};
+    var original = String(text == null ? '' : text);
+    var out = original;
+    if (opts.stripHtml) out = out.replace(/<[^>]*>/g, ' ');
+    if (opts.removeBidi) out = out.replace(BIDI, '');
+    if (opts.removeTatweel) out = out.replace(/\u0640+/g, '');
+    if (opts.removeDiacritics) out = out.replace(/[\u064B-\u0652\u0670]/g, '');
+    if (opts.unifyPunct) {
+      out = out.replace(/\s*,\s*/g, '، ').replace(/\s*;\s*/g, '؛ ')
+        .replace(/\s*\?\s*/g, '؟ ').replace(/[ \t]+/g, ' ');
+    }
+    if (opts.normalizeDigits) {
+      out = out.replace(/[\u0660-\u0669]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x0660 + 48); });
+    }
+    if (opts.trimLines) out = out.split('\n').map(function (l) { return l.replace(/[ \t]+$/g, '').replace(/^[ \t]+/g, ''); }).join('\n');
+    if (opts.removeEmptyLines) out = out.split('\n').filter(function (l) { return l.trim() !== ''; }).join('\n');
+    if (opts.collapseSpaces) out = out.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n');
+    out = out.trim();
+    return {
+      text: out,
+      before: Array.from(original).length,
+      after: Array.from(out).length,
+      removed: Array.from(original).length - Array.from(out).length,
+      linesBefore: original.split('\n').length,
+      linesAfter: out === '' ? 0 : out.split('\n').length
+    };
+  }
+
+  /* ---------- مقارنة نصين ---------- */
+  function tokenize(t) { return String(t || '').trim().split(/\s+/).filter(Boolean); }
+
+  function diffTexts(a, b) {
+    var A = tokenize(a), B = tokenize(b);
+    var LIMIT = 1500;
+    var aCut = A.slice(0, LIMIT), bCut = B.slice(0, LIMIT);
+    var n = aCut.length, m = bCut.length;
+    var dp = [];
+    for (var i = 0; i <= n; i++) { dp.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) {
+      for (var j = m - 1; j >= 0; j--) {
+        dp[i][j] = aCut[i] === bCut[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    var ops = [], same = 0, added = 0, removed = 0, x = 0, y = 0;
+    while (x < n && y < m) {
+      if (aCut[x] === bCut[y]) { ops.push({ type: 'same', text: aCut[x] }); same++; x++; y++; }
+      else if (dp[x + 1][y] >= dp[x][y + 1]) { ops.push({ type: 'del', text: aCut[x] }); removed++; x++; }
+      else { ops.push({ type: 'add', text: bCut[y] }); added++; y++; }
+    }
+    while (x < n) { ops.push({ type: 'del', text: aCut[x] }); removed++; x++; }
+    while (y < m) { ops.push({ type: 'add', text: bCut[y] }); added++; y++; }
+    var total = same + added + removed;
+    return {
+      ops: ops, same: same, added: added, removed: removed,
+      wordsA: A.length, wordsB: B.length,
+      similarity: total ? Math.round((same * 2) / (A.length + B.length) * 100) : (A.length === 0 && B.length === 0 ? 100 : 0),
+      truncated: A.length > LIMIT || B.length > LIMIT
+    };
+  }
+
+  /* ---------- حالة الأحرف ---------- */
+  function convertCase(text, mode) {
+    var t = String(text == null ? '' : text);
+    if (mode === 'upper') return t.toUpperCase();
+    if (mode === 'lower') return t.toLowerCase();
+    if (mode === 'title') return t.replace(/[A-Za-z\u00C0-\u024F]+/g, function (w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); });
+    if (mode === 'sentence') return t.toLowerCase().replace(/(^\s*[a-z\u00E0-\u00FF]|[.!?]\s+[a-z\u00E0-\u00FF])/g, function (c) { return c.toUpperCase(); });
+    if (mode === 'invert') return t.replace(/[A-Za-z\u00C0-\u024F]/g, function (c) {
+      var l = c.toLowerCase();
+      return c === l ? c.toUpperCase() : l;
+    });
+    throw new Error('نمط غير معروف');
+  }
+
+  /* ---------- حاسبة النسب والتواريخ ---------- */
+  function percentOf(percent, value) { return round(Number(percent) * Number(value) / 100, 8); }
+  function percentShare(part, whole) {
+    var w = Number(whole);
+    if (!w) throw new Error('القيمة الكلية لا يمكن أن تكون صفرًا');
+    return round(Number(part) / w * 100, 6);
+  }
+  function percentChange(from, to) {
+    var f = Number(from);
+    if (!f) throw new Error('القيمة الأصلية لا يمكن أن تكون صفرًا');
+    return round((Number(to) - f) / Math.abs(f) * 100, 6);
+  }
+  function percentAdjust(value, percent) { return round(Number(value) * (1 + Number(percent) / 100), 8); }
+
+  function parseDate(str) {
+    var d = new Date(String(str) + 'T00:00:00');
+    if (isNaN(d.getTime())) throw new Error('تاريخ غير صالح');
+    return d;
+  }
+
+  function dateDiff(a, b) {
+    var d1 = parseDate(a), d2 = parseDate(b);
+    var sign = d2 >= d1 ? 1 : -1;
+    var start = sign === 1 ? d1 : d2, end = sign === 1 ? d2 : d1;
+    var days = Math.round((end - start) / 86400000);
+    var y = end.getFullYear() - start.getFullYear();
+    var mo = end.getMonth() - start.getMonth();
+    var d = end.getDate() - start.getDate();
+    if (d < 0) { mo--; var prev = new Date(end.getFullYear(), end.getMonth(), 0); d += prev.getDate(); }
+    if (mo < 0) { y--; mo += 12; }
+    var business = 0;
+    var cur = new Date(start.getTime());
+    for (var i = 0; i < days; i++) {
+      cur = new Date(cur.getTime() + 86400000);
+      var wd = cur.getDay();
+      if (wd !== 5 && wd !== 6) business++;
+    }
+    return { days: days * sign, absDays: days, years: y, months: mo, daysPart: d, weeks: Math.floor(days / 7), restDays: days % 7, businessDays: business * sign, order: sign };
+  }
+
+  function addDaysTo(dateStr, n) {
+    var d = parseDate(dateStr);
+    var r = new Date(d.getTime() + Number(n) * 86400000);
+    return isoDate(r);
+  }
+
+  /* ---------- عادات ---------- */
+  function habitStreak(dates, today) {
+    if (!dates || !dates.length) return 0;
+    var set = {};
+    dates.forEach(function (d) { set[d] = true; });
+    var t = parseDate(today || isoDate(new Date()));
+    var streak = 0;
+    var cur = new Date(t.getTime());
+    if (!set[isoDate(cur)]) cur = new Date(cur.getTime() - 86400000);
+    while (set[isoDate(cur)]) { streak++; cur = new Date(cur.getTime() - 86400000); }
+    return streak;
+  }
+
   var api = {
     countText: countText, analyzeChars: analyzeChars, convertUnit: convertUnit, UNITS: UNITS,
     formatCitation: formatCitation, planSchedule: planSchedule, cardStats: cardStats, shuffle: shuffle,
+    cleanText: cleanText, diffTexts: diffTexts, convertCase: convertCase,
+    percentOf: percentOf, percentShare: percentShare, percentChange: percentChange, percentAdjust: percentAdjust,
+    dateDiff: dateDiff, addDaysTo: addDaysTo, habitStreak: habitStreak,
     formatNumber: formatNumber, round: round, isoDate: isoDate, DAY_NAMES: DAY_NAMES
   };
 

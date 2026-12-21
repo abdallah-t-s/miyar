@@ -157,3 +157,24 @@ footer.site .cols div{max-width:46ch}
   .stat b{font-size:1.3rem}
 }
 @media print{header.site,footer.site,.actions,nav.top{display:none}body{background:#fff}}
+
+/* batch 2: diff, timer, habits, strips */
+.diff{line-height:2.1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;word-break:break-word}
+.diff .add{background:#E4F7EC;color:#0B6B45;border-radius:4px;padding:1px 3px}
+.diff .del{background:#FDECEA;color:#8C2B1B;text-decoration:line-through;border-radius:4px;padding:1px 3px}
+.timer-face{font-size:clamp(2.4rem,12vw,4rem);font-variant-numeric:tabular-nums;text-align:center;color:#fff;
+  background:linear-gradient(160deg,var(--navy),#1B2E5E);border-radius:18px;padding:26px 14px;letter-spacing:.02em}
+.timer-face small{display:block;font-size:.9rem;color:#A9B9DA;letter-spacing:0;margin-top:6px}
+.habit-row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.habit-row h3{margin:0;font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.habit-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.habit-day{border:1px solid var(--line);border-radius:8px;padding:7px 0;text-align:center;font-size:.78rem;background:#fff;cursor:pointer;color:var(--muted);font-family:inherit}
+.habit-day.on{background:#E4F7EC;border-color:#9BD5B4;color:#0B6B45;font-weight:700}
+.tool-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tool-strip a{font-size:.9rem;background:#fff;border:1px solid var(--line);padding:6px 11px;border-radius:999px;color:var(--ink)}
+.tool-strip a:hover{border-color:#CFC6FB;text-decoration:none}
+.article-meta{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.article-body h2{margin-top:28px}
+.article-body ul,.article-body ol{padding-inline-start:22px}
+.article-body li{margin:6px 0}
+.article-body blockquote{margin:18px 0;padding:12px 16px;border-inline-start:4px solid var(--violet);background:#F7F8FD;border-radius:10px;color:var(--ink)}

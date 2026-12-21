@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مؤقت التركيز — جلسات عمل وراحة بعدّاد | مِعيار</title>
+<meta name="description" content="مؤقت تركيز عربي بجلسات عمل وراحة (٢٥/٥ أو ٥٠/١٠ أو مدة تختارها)، يعدّ الجلسات المكتملة وينبّهك بالصوت عند نهاية كل جلسة.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/focus.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="مؤقت التركيز | مِعيار">
+<meta property="og:description" content="جلسات عمل وراحة بعدّاد، وتنبيه صوتي عند النهاية.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/focus.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / مؤقت التركيز</p>
+    <h1>مؤقت التركيز</h1>
+    <p>اختر مدة العمل والراحة ثم ابدأ. المؤقت ينتقل تلقائيًا من جلسة العمل إلى الراحة، ويعدّ الجلسات المكتملة، ويصدر تنبيهًا صوتيًا عند نهاية كل مرحلة.</p>
+
+    <div class="panel">
+      <div class="timer-face" id="face">25:00<small id="phase">جلسة عمل</small></div>
+      <div class="actions" style="justify-content:center">
+        <button class="btn btn-primary" id="start" type="button">ابدأ</button>
+        <button class="btn btn-soft" id="pause" type="button">إيقاف مؤقت</button>
+        <button class="btn btn-soft" id="reset" type="button">تصفير</button>
+        <button class="btn btn-soft" id="skip" type="button">تخطَّ المرحلة</button>
+      </div>
+      <div class="stats" style="margin-top:16px">
+        <div class="stat"><b id="s-done">0</b><span>جلسة عمل مكتملة</span></div>
+        <div class="stat"><b id="s-min">0</b><span>دقيقة تركيز</span></div>
+        <div class="stat"><b id="s-state">متوقف</b><span>الحالة</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:1.15rem">الإعدادات</h2>
+      <div class="row">
+        <div class="field">
+          <label for="work">دقائق العمل</label>
+          <input type="number" id="work" min="1" max="180" value="25">
+        </div>
+        <div class="field">
+          <label for="rest">دقائق الراحة</label>
+          <input type="number" id="rest" min="1" max="60" value="5">
+        </div>
+        <div class="field">
+          <label for="sound">التنبيه الصوتي</label>
+          <select id="sound"><option value="on">مُفعّل</option><option value="off">صامت</option></select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-soft" data-preset="25,5" type="button">٢٥ / ٥</button>
+        <button class="btn btn-soft" data-preset="50,10" type="button">٥٠ / ١٠</button>
+        <button class="btn btn-soft" data-preset="15,3" type="button">١٥ / ٣</button>
+        <span class="hint">تغيير المدة يبدأ دورة جديدة.</span>
+      </div>
+    </div>
+
+    <section>
+      <h2>طريقة الاستخدام</h2>
+      <ol>
+        <li>اضبط مدة العمل والراحة، ثم اضغط «ابدأ».</li>
+        <li>اعمل حتى ينتهي العدّاد؛ سيصدر تنبيه ثم يبدأ وقت الراحة تلقائيًا.</li>
+        <li>بعد الراحة يعود المؤقت إلى جلسة عمل جديدة، ويزيد عدّاد الجلسات المكتملة.</li>
+        <li>«إيقاف مؤقت» يجمّد العدّاد، و«تخطَّ المرحلة» ينتقل للمرحلة التالية فورًا.</li>
+      </ol>
+      <div class="note">العدّاد يعمل في هذه الصفحة فقط: إذا أغلقت التبويب أو حدّثت الصفحة يبدأ من جديد. لا يعمل في الخلفية بعد إغلاق المتصفح، ولا يُحفظ عدّاد الجلسات بعد إغلاق الصفحة.</div>
+    </section>
+
+    <div class="tool-strip">
+      <a href="planner.html">منظم المذاكرة</a><a href="habits.html">متتبع العادات</a><a href="cards.html">البطاقات التعليمية</a><a href="calc.html">حاسبة النسب</a><a href="words.html">عدّاد الكلمات</a><a href="cite.html">منسّق المراجع</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var workEl = document.getElementById('work'), restEl = document.getElementById('rest'), soundEl = document.getElementById('sound');
+  var face = document.getElementById('face'), phaseEl = document.getElementById('phase');
+  var remaining = 25 * 60, isWork = true, running = false, tick = null, done = 0, focusMin = 0;
+
+  function fmt(s){ var m = Math.floor(s / 60), x = s % 60; return (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+  function paint(){
+    face.firstChild.nodeValue = fmt(remaining);
+    phaseEl.textContent = isWork ? 'جلسة عمل' : 'راحة';
+    document.getElementById('s-done').textContent = done.toLocaleString('ar-EG');
+    document.getElementById('s-min').textContent = focusMin.toLocaleString('ar-EG');
+    document.getElementById('s-state').textContent = running ? 'يعمل' : (remaining === 0 ? 'انتهى' : 'متوقف');
+  }
+  function beep(){
+    if (soundEl.value === 'off') return;
+    try {
+      var ctx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.15, ctx.currentTime);
+      o.start(); o.stop(ctx.currentTime + 0.35);
+    } catch(e) { /* المتصفح لا يسمح بالصوت قبل تفاعل المستخدم */ }
+  }
+  function stop(){ running = false; if (tick) { clearInterval(tick); tick = null; } paint(); }
+  function switchPhase(){
+    beep();
+    if (isWork) { done++; focusMin += Number(workEl.value) || 0; }
+    isWork = !isWork;
+    remaining = (isWork ? Number(workEl.value) : Number(restEl.value)) * 60;
+    paint();
+  }
+  function loop(){
+    if (!running) return;
+    remaining--;
+    if (remaining <= 0) { remaining = 0; paint(); switchPhase(); if (remaining === 0) { stop(); } return; }
+    paint();
+  }
+  function start(){
+    if (running) return;
+    if (remaining <= 0) remaining = (isWork ? Number(workEl.value) : Number(restEl.value)) * 60;
+    running = true;
+    tick = setInterval(loop, 1000);
+    paint();
+  }
+  function applyDurations(){
+    stop(); isWork = true;
+    remaining = (Number(workEl.value) || 25) * 60;
+    paint();
+  }
+  document.getElementById('start').addEventListener('click', start);
+  document.getElementById('pause').addEventListener('click', function(){ stop(); });
+  document.getElementById('reset').addEventListener('click', function(){ stop(); remaining = (Number(workEl.value) || 25) * 60; isWork = true; paint(); });
+  document.getElementById('skip').addEventListener('click', function(){ switchPhase(); });
+  workEl.addEventListener('change', applyDurations);
+  restEl.addEventListener('change', applyDurations);
+  document.querySelectorAll('[data-preset]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var p = b.dataset.preset.split(',');
+      workEl.value = p[0]; restEl.value = p[1]; applyDurations();
+    });
+  });
+  paint();
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>
