@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منسّق المراجع — APA وMLA وChicago وIEEE | مِعيار</title>
 <meta name="description" content="أدخل بيانات الكتاب أو المقال أو صفحة الويب مرة واحدة، واحصل على صياغة المرجع بأنماط APA 7 وMLA 9 وChicago وIEEE، جاهزة للنسخ.">
+<meta property="og:type" content="website">
 <link rel="canonical" href="https://abdallah-t-s.github.io/miyar/cite.html">
 <meta name="theme-color" content="#0A1733">
 <meta property="og:title" content="منسّق المراجع | مِعيار">
@@ -15,6 +16,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebApplication", "name": "منسّق المراجع", "url": "https://abdallah-t-s.github.io/miyar/cite.html", "description": "أدخل بيانات الكتاب أو المقال أو صفحة الويب مرة واحدة، واحصل على صياغة المرجع بأنماط APA 7 وMLA 9 وChicago وIEEE، جاهزة للنسخ.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "مِعيار | MIYAR"}}
 </script>
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
@@ -48,7 +50,7 @@
         </div>
         <div class="field">
           <label for="year">سنة النشر</label>
-          <input type="number" id="year" min="1000" max="2100" placeholder="2024">
+          <input type="number" id="year" min="1000" max="2100" placeholder="2024" aria-label="2024">
         </div>
       </div>
 
@@ -59,39 +61,39 @@
 
       <div class="field">
         <label for="title">عنوان المصدر</label>
-        <input type="text" id="title" placeholder="عنوان الكتاب أو المقال">
+        <input type="text" id="title" placeholder="عنوان الكتاب أو المقال" aria-label="عنوان الكتاب أو المقال">
       </div>
 
       <div class="row" id="row-book">
         <div class="field">
           <label for="publisher">الناشر</label>
-          <input type="text" id="publisher" placeholder="اسم دار النشر">
+          <input type="text" id="publisher" placeholder="اسم دار النشر" aria-label="اسم دار النشر">
         </div>
       </div>
 
       <div class="row" id="row-journal" hidden>
         <div class="field">
           <label for="journal">اسم الدورية</label>
-          <input type="text" id="journal" placeholder="اسم المجلة">
+          <input type="text" id="journal" placeholder="اسم المجلة" aria-label="اسم المجلة">
         </div>
         <div class="field">
           <label for="volume">المجلد</label>
-          <input type="text" id="volume" placeholder="12">
+          <input type="text" id="volume" placeholder="12" aria-label="12">
         </div>
         <div class="field">
           <label for="issue">العدد</label>
-          <input type="text" id="issue" placeholder="3">
+          <input type="text" id="issue" placeholder="3" aria-label="3">
         </div>
         <div class="field">
           <label for="pages">الصفحات</label>
-          <input type="text" id="pages" placeholder="15-22">
+          <input type="text" id="pages" placeholder="15-22" aria-label="15-22">
         </div>
       </div>
 
       <div class="row" id="row-web" hidden>
         <div class="field">
           <label for="site">اسم الموقع</label>
-          <input type="text" id="site" placeholder="اسم الموقع">
+          <input type="text" id="site" placeholder="اسم الموقع" aria-label="اسم الموقع">
         </div>
         <div class="field">
           <label for="accessed">تاريخ الاطلاع</label>
@@ -101,7 +103,7 @@
 
       <div class="field">
         <label for="url">الرابط <span class="hint">(اختياري)</span></label>
-        <input type="url" id="url" placeholder="https://example.com" dir="ltr">
+        <input type="url" id="url" placeholder="https://example.com" dir="ltr" aria-label="https://example.com">
       </div>
 
       <div class="actions">
@@ -190,10 +192,19 @@
     }
   });
 
-  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar')
-    .then(function(r){ return r.json(); })
-    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
-    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+  (function(){
+    var KEY = 'miyar.visits.v1', el = document.getElementById('visits');
+    function paint(v){ if (el) el.textContent = (typeof v === 'number') ? v.toLocaleString('ar-EG') : 'غير متاح'; }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { cached = null; }
+    if (cached && cached.t && (Date.now() - cached.t) < 900000) { paint(cached.v); return; }
+    fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+      .then(function(d){
+        if (d && typeof d.value === 'number') { paint(d.value); try { localStorage.setItem(KEY, JSON.stringify({v: d.value, t: Date.now()})); } catch(e) {} }
+        else paint(cached ? cached.v : null);
+      })
+      .catch(function(){ paint(cached ? cached.v : null); });
+  })();
 })();
 </script>
 </body>
