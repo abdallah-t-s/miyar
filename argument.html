@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منظم الحجة — ادعاء ودليل واعتراض ورد | مِعيار</title>
+<meta name="description" content="أداة لبناء حجة مكتوبة: الادعاء، الأدلة، الاعتراض المتوقع، والرد عليه، مع فحص اكتمال كل جزء.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/argument.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="منظم الحجة — ادعاء ودليل واعتراض ورد | مِعيار">
+<meta property="og:description" content="أداة لبناء حجة مكتوبة: الادعاء، الأدلة، الاعتراض المتوقع، والرد عليه، مع فحص اكتمال كل جزء.">
+<meta property="og:url" href="https://abdallah-t-s.github.io/miyar/argument.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D9%85%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a><a href="path.html">المسارات</a><a href="store.html">المتجر</a><a href="search.html">بحث</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / منظم الحجة</p>
+    <h1>منظم الحجة</h1>
+    <p>الفقرة الضعيفة عادة ادعاء بلا دليل، أو دليل بلا صلة بالادعاء. هذه الأداة تفرض عليك كتابة الأجزاء الأربعة: ادعاء، دليل، اعتراض محتمل، ورد. الفحص يخبرك أي جزء ناقص قبل أن يسألك القارئ عنه.</p>
+    <div class="panel">
+      <div class="field"><label for="a-claim">الادعاء (جملة واحدة قابلة للنقاش)</label><textarea id="a-claim" rows="2" style="width:100%;padding:10px;border-radius:10px;border:1px solid #C9D3E8"></textarea></div>
+      <div class="field"><label for="a-ev">الدليل (مصدر أو رقم أو اقتباس)</label><textarea id="a-ev" rows="2" style="width:100%;padding:10px;border-radius:10px;border:1px solid #C9D3E8"></textarea></div>
+      <div class="field"><label for="a-counter">أقوى اعتراض متوقع</label><textarea id="a-counter" rows="2" style="width:100%;padding:10px;border-radius:10px;border:1px solid #C9D3E8"></textarea></div>
+      <div class="field"><label for="a-reb">الرد على الاعتراض</label><textarea id="a-reb" rows="2" style="width:100%;padding:10px;border-radius:10px;border:1px solid #C9D3E8"></textarea></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="a-check" type="button">افحص الحجة</button>
+        <button class="btn btn-soft" id="a-copy" type="button">انسخ الفقرة</button>
+      </div>
+      <p id="a-result" style="font-weight:700" aria-live="polite"></p>
+    </div>
+    <section class="panel">
+      <h2 style="font-size:1.15rem">الفقرة الناتجة</h2>
+      <p id="a-out" style="line-height:2">…</p>
+    </section>
+    <div class="note">الادعاء القابل للنقاش هو الذي يستطيع شخص عاقل أن يخالفك فيه. «التعليم مهم» ليس ادعاءً بحثيًا، لأنه لا أحد يخالفك.</div>
+    <div class="tool-strip">
+      <a href="outline.html">مخطط البحث</a>
+      <a href="notes.html">منظم الملاحظات</a>
+      <a href="words.html">عدّاد الكلمات</a>
+      <a href="path-research.html">مسار البحث</a>
+      <a href="library.html">المكتبة</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  function v(id){ return (document.getElementById(id).value || '').trim(); }
+  function check(){
+    var c = v('a-claim'), e = v('a-ev'), k = v('a-counter'), r = v('a-reb');
+    var problems = [];
+    if (c.split(/\s+/).filter(Boolean).length < 4) problems.push('الادعاء قصير جدًا أو غير محدد');
+    if (!e) problems.push('لا يوجد دليل');
+    if (e && !/[0-9٠-٩]|%|٪/.test(e) && e.length < 40) problems.push('الدليل بلا رقم أو مصدر واضح');
+    if (!k) problems.push('لم تكتب اعتراضًا محتملًا');
+    if (k && !r) problems.push('اعتراض بلا رد');
+    var res = document.getElementById('a-result');
+    if (problems.length) { res.textContent = 'ناقص: ' + problems.join(' · '); res.style.color = '#B4441A'; }
+    else { res.textContent = 'الأجزاء الأربعة مكتملة. اقرأ الفقرة الناتجة وعدّل الصياغة.'; res.style.color = '#1B7A45'; }
+    var out = '';
+    if (c) out += c + (c.slice(-1) === '.' ? '' : '.') + ' ';
+    if (e) out += 'يدعم ذلك ' + e.replace(/^\./, '') + (e.slice(-1) === '.' ? '' : '.') + ' ';
+    if (k) out += 'قد يُعترض بأن ' + k.replace(/^\./, '') + (k.slice(-1) === '.' ? '' : '.') + ' ';
+    if (r) out += 'والرد أن ' + r.replace(/^\./, '') + (r.slice(-1) === '.' ? '' : '.');
+    document.getElementById('a-out').textContent = out || '…';
+  }
+  document.getElementById('a-check').addEventListener('click', check);
+  document.getElementById('a-copy').addEventListener('click', function(){
+    var t = document.getElementById('a-out').textContent;
+    navigator.clipboard.writeText(t).then(function(){ document.getElementById('a-result').textContent = 'اتنسخت الفقرة.'; }).catch(function(){});
+  });
+  ['a-claim','a-ev','a-counter','a-reb'].forEach(function(id){ document.getElementById(id).addEventListener('input', check); });
+  check();
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>
