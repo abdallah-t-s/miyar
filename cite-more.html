@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvard وVancouver وترتيب قائمة المراجع — إضافات لمنسّق المراجع | مِعيار</title>
+<meta name="description" content="أداة توليد استشهاد بنمطي Harvard وVancouver، مع ترتيب قائمة المراجع أبجديًا أو بالظهور وحذف المكرر.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/cite-more.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="Harvard وVancouver وترتيب قائمة المراجع — إضافات لمنسّق المراجع | مِعيار">
+<meta property="og:description" content="أداة توليد استشهاد بنمطي Harvard وVancouver، مع ترتيب قائمة المراجع أبجديًا أو بالظهور وحذف المكرر.">
+<meta property="og:url" href="https://abdallah-t-s.github.io/miyar/cite-more.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D9%85%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a><a href="path.html">المسارات</a><a href="store.html">المتجر</a><a href="search.html">بحث</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / Harvard وVancouver</p>
+    <h1>Harvard وVancouver وترتيب المراجع</h1>
+    <p>منسّق المراجع يغطي APA وMLA وChicago وIEEE. هذه الأداة تضيف Harvard وVancouver، وأداة ترتيب تُنظّف قائمة المراجع: ترتيب أبجدي أو بترتيب الظهور، وحذف المكرر، وترقيم تلقائي.</p>
+    <div class="panel">
+      <div class="row">
+        <div class="field"><label for="c-style">النمط</label>
+          <select id="c-style"><option value="harvard">Harvard</option><option value="vancouver">Vancouver</option></select>
+        </div>
+        <div class="field"><label for="c-type">نوع المصدر</label>
+          <select id="c-type"><option value="book">كتاب</option><option value="article">مقال محكّم</option><option value="web">صفحة ويب</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="c-author">المؤلف (اسم العائلة أولًا)</label><input id="c-author" type="text" placeholder="Darwish, Ahmed"></div>
+        <div class="field"><label for="c-year">السنة</label><input id="c-year" type="number" placeholder="2024"></div>
+      </div>
+      <div class="field"><label for="c-title">العنوان</label><input id="c-title" type="text" placeholder="عنوان الكتاب أو المقال"></div>
+      <div class="row">
+        <div class="field"><label for="c-pub">الناشر أو المجلة</label><input id="c-pub" type="text" placeholder="اسم الناشر أو المجلة"></div>
+        <div class="field"><label for="c-place">المدينة / المجلد والصفحات</label><input id="c-place" type="text" placeholder="Cairo أو 12(3), 45-60"></div>
+      </div>
+      <div class="field"><label for="c-url">الرابط (لصفحة ويب)</label><input id="c-url" type="text" placeholder="https://…"></div>
+      <p><button class="btn btn-primary" id="c-gen" type="button">ولّد الاستشهاد</button></p>
+      <div class="panel" style="background:#F7F8FD"><p id="c-out" dir="ltr" lang="en" style="margin:0;text-align:left">…</p></div>
+      <p><button class="btn btn-soft" id="c-copy" type="button">انسخ</button> <span class="hint" id="c-ok"></span></p>
+    </div>
+    <section class="panel">
+      <h2 style="font-size:1.15rem">ترتيب قائمة المراجع وتنظيفها</h2>
+      <p class="hint">ألصق القائمة سطرًا لكل مرجع.</p>
+      <textarea id="r-list" rows="8" style="width:100%;padding:10px;border-radius:10px;border:1px solid #C9D3E8" aria-label="قائمة المراجع" placeholder="مرجع في كل سطر"></textarea>
+      <div class="actions">
+        <button class="btn btn-soft" id="r-alpha" type="button">ترتيب أبجدي</button>
+        <button class="btn btn-soft" id="r-order" type="button">ترقيم بترتيب الظهور</button>
+        <button class="btn btn-soft" id="r-dedupe" type="button">احذف المكرر</button>
+      </div>
+      <p class="hint" id="r-msg" aria-live="polite"></p>
+      <div class="table-wrap"><table><thead><tr><th>النتيجة</th></tr></thead><tbody id="r-out"></tbody></table></div>
+    </section>
+    <div class="note">Harvard تختلف تفاصيلها بين الجامعات (خصوصًا موضع السنة والنقطة). هذه الصيغة الشائعة، ولو أعطتك جامعتك دليلًا خاصًا فهو المقدَّم.</div>
+    <div class="tool-strip">
+      <a href="cite.html">منسّق المراجع</a>
+      <a href="sources.html">منظم المصادر</a>
+      <a href="article-citations.html">دليل المراجع</a>
+      <a href="path-research.html">مسار البحث</a>
+      <a href="library.html">المكتبة</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  function v(id){ return (document.getElementById(id).value || '').trim(); }
+  function gen(){
+    var st = v('c-style'), ty = v('c-type');
+    var a = v('c-author'), y = v('c-year'), t = v('c-title'), p = v('c-pub'), pl = v('c-place'), u = v('c-url');
+    var out = '';
+    if (!a || !t) { document.getElementById('c-out').textContent = 'المؤلف والعنوان مطلوبان.'; return; }
+    if (st === 'harvard') {
+      if (ty === 'book') out = a + ' (' + (y || 'n.d.') + ') ' + t + '. ' + (pl ? pl + ': ' : '') + (p || '') + '.';
+      else if (ty === 'article') out = a + ' (' + (y || 'n.d.') + ') \'' + t + '\', ' + (p || '') + ', ' + (pl || '') + '.';
+      else out = a + ' (' + (y || 'n.d.') + ') ' + t + '. Available at: ' + (u || '[الرابط]') + ' (Accessed: ' + new Date().toISOString().slice(0,10) + ').';
+    } else {
+      if (ty === 'book') out = a + '. ' + t + '. ' + (pl || '') + ': ' + (p || '') + '; ' + (y || 'n.d.') + '.';
+      else if (ty === 'article') out = a + '. ' + t + '. ' + (p || '') + '. ' + (y || 'n.d.') + ';' + (pl || '') + '.';
+      else out = a + '. ' + t + ' [Internet]. ' + (y || 'n.d.') + ' [cited ' + new Date().toISOString().slice(0,10) + ']. Available from: ' + (u || '[الرابط]');
+    }
+    document.getElementById('c-out').textContent = out;
+  }
+  document.getElementById('c-gen').addEventListener('click', gen);
+  document.getElementById('c-copy').addEventListener('click', function(){
+    navigator.clipboard.writeText(document.getElementById('c-out').textContent).then(function(){ document.getElementById('c-ok').textContent = 'اتنسخ.'; }).catch(function(){ document.getElementById('c-ok').textContent = 'النسخ ممنوع — حدّد النص يدويًا.'; });
+  });
+  function lines(){ return document.getElementById('r-list').value.split('\n').map(function(x){ return x.trim(); }).filter(Boolean); }
+  function show(arr, msg){
+    document.getElementById('r-out').innerHTML = arr.map(function(x, i){ return '<tr><td>' + (i+1) + '. ' + x.replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }) + '</td></tr>'; }).join('') || '<tr><td>لا شيء.</td></tr>';
+    document.getElementById('r-msg').textContent = msg;
+  }
+  document.getElementById('r-alpha').addEventListener('click', function(){ var a = lines().sort(function(x,y){ return x.localeCompare(y, 'ar'); }); show(a, 'رتّبت ' + a.length + ' مرجعًا أبجديًا.'); });
+  document.getElementById('r-order').addEventListener('click', function(){ var a = lines(); show(a, 'رقّمت ' + a.length + ' مرجعًا بترتيب الظهور. استخدم الأرقام في النص [١] [٢].'); });
+  document.getElementById('r-dedupe').addEventListener('click', function(){ var seen = {}, a = []; lines().forEach(function(x){ var k = x.toLowerCase().replace(/\s+/g, ' '); if (!seen[k]) { seen[k] = 1; a.push(x); } }); show(a, 'بقي ' + a.length + ' بعد حذف المكرر.'); });
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>
