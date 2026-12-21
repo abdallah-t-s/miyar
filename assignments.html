@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منظم الواجبات — مواعيد التسليم والمتبقي | مِعيار</title>
 <meta name="description" content="سجّل واجباتك ومواعيد تسليمها، واعرف المتبقي لكل واجب والمتأخر منها. أداة عربية مجانية تحفظ على جهازك.">
+<meta property="og:type" content="website">
 <link rel="canonical" href="https://abdallah-t-s.github.io/miyar/assignments.html">
 <meta name="theme-color" content="#0A1733">
 <meta property="og:title" content="منظم الواجبات — مواعيد التسليم والمتبقي | مِعيار">
@@ -15,6 +16,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebApplication", "name": "منظم الواجبات", "url": "https://abdallah-t-s.github.io/miyar/assignments.html", "description": "سجّل واجباتك ومواعيد تسليمها، واعرف المتبقي لكل واجب والمتأخر منها. أداة عربية مجانية تحفظ على جهازك.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "مِعيار | MIYAR"}}
 </script>
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
@@ -34,8 +36,8 @@
     <p>كل واجب في سطر: المادة، آخر موعد، والأهمية. الجدول يرتب تلقائيًا بالأقرب موعدًا ويحسب المتبقي بالأيام.</p>
     <div class="panel">
       <div class="row">
-        <div class="field" style="flex:2 1 220px"><label for="name">الواجب</label><input type="text" id="name" placeholder="مثال: تسليم تقرير المختبر"></div>
-        <div class="field" style="flex:1 1 140px"><label for="subject">المادة</label><input type="text" id="subject" placeholder="مثال: كيمياء"></div>
+        <div class="field" style="flex:2 1 220px"><label for="name">الواجب</label><input type="text" id="name" placeholder="مثال: تسليم تقرير المختبر" aria-label="مثال: تسليم تقرير المختبر"></div>
+        <div class="field" style="flex:1 1 140px"><label for="subject">المادة</label><input type="text" id="subject" placeholder="مثال: كيمياء" aria-label="مثال: كيمياء"></div>
         <div class="field" style="flex:1 1 150px"><label for="due">آخر موعد</label><input type="date" id="due"></div>
         <div class="field" style="flex:0 1 120px"><label for="prio">الأهمية</label><select id="prio"><option value="3">عالية</option><option value="2" selected>متوسطة</option><option value="1">منخفضة</option></select></div>
       </div>
@@ -140,9 +142,19 @@
   document.getElementById('showdone').addEventListener('click', function(){ showDone = !showDone; render(); });
   document.getElementById('clear').addEventListener('click', function(){ if (items.length && confirm('مسح كل الواجبات؟')) { items = []; save(); render(); } });
   render();
-  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
-    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
-    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+  (function(){
+    var KEY = 'miyar.visits.v1', el = document.getElementById('visits');
+    function paint(v){ if (el) el.textContent = (typeof v === 'number') ? v.toLocaleString('ar-EG') : 'غير متاح'; }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { cached = null; }
+    if (cached && cached.t && (Date.now() - cached.t) < 900000) { paint(cached.v); return; }
+    fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+      .then(function(d){
+        if (d && typeof d.value === 'number') { paint(d.value); try { localStorage.setItem(KEY, JSON.stringify({v: d.value, t: Date.now()})); } catch(e) {} }
+        else paint(cached ? cached.v : null);
+      })
+      .catch(function(){ paint(cached ? cached.v : null); });
+  })();
 })();
 </script>
 </body>
