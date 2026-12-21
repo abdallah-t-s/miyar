@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مسار إدارة الوقت والإنتاجية — ٧ دروس عملية | مِعيار</title>
 <meta name="description" content="مسار عملي في ٧ دروس لإدارة الوقت: تشخيص الوقت، الجدول الأسبوعي، أولويات المهام، جلسات التركيز، العادات، مقاومة التسويف، ومراجعة الأسبوع. مع تتبع تقدم.">
+<meta property="og:type" content="website">
 <link rel="canonical" href="https://abdallah-t-s.github.io/miyar/path-productivity.html">
 <meta name="theme-color" content="#0A1733">
 <meta property="og:title" content="مسار إدارة الوقت والإنتاجية — ٧ دروس عملية | مِعيار">
@@ -13,6 +14,10 @@
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
 
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "مسار إدارة الوقت والإنتاجية", "description": "مسار عملي في ٧ دروس لإدارة الوقت: تشخيص الوقت، الجدول الأسبوعي، أولويات المهام، جلسات التركيز، العادات، مقاومة التسويف، ومراجعة الأسبوع. مع تتبع تقدم.", "url": "https://abdallah-t-s.github.io/miyar/path-productivity.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "ar", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
@@ -133,9 +138,19 @@
     });
   });
   paint();
-fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
-  .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
-  .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+(function(){
+    var KEY = 'miyar.visits.v1', el = document.getElementById('visits');
+    function paint(v){ if (el) el.textContent = (typeof v === 'number') ? v.toLocaleString('ar-EG') : 'غير متاح'; }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { cached = null; }
+    if (cached && cached.t && (Date.now() - cached.t) < 900000) { paint(cached.v); return; }
+    fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+      .then(function(d){
+        if (d && typeof d.value === 'number') { paint(d.value); try { localStorage.setItem(KEY, JSON.stringify({v: d.value, t: Date.now()})); } catch(e) {} }
+        else paint(cached ? cached.v : null);
+      })
+      .catch(function(){ paint(cached ? cached.v : null); });
+  })();
 </script>
 </body>
 </html>
