@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منظم الكلمات الجديدة — قائمة مفردات واختبار | مِعيار</title>
 <meta name="description" content="سجّل كلماتك الجديدة مع المعنى والمثال، راجعها كبطاقات، وعلّم ما حفظته. أداة عربية لمتعلمي اللغات تعمل داخل المتصفح.">
+<meta property="og:type" content="website">
 <link rel="canonical" href="https://abdallah-t-s.github.io/miyar/vocab.html">
 <meta name="theme-color" content="#0A1733">
 <meta property="og:title" content="منظم الكلمات الجديدة — قائمة مفردات واختبار | مِعيار">
@@ -15,6 +16,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebApplication", "name": "منظم الكلمات الجديدة", "url": "https://abdallah-t-s.github.io/miyar/vocab.html", "description": "سجّل كلماتك الجديدة مع المعنى والمثال، راجعها كبطاقات، وعلّم ما حفظته. أداة عربية لمتعلمي اللغات تعمل داخل المتصفح.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "مِعيار | MIYAR"}}
 </script>
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
@@ -34,9 +36,9 @@
     <p>قائمة مفرداتك مع مثال من عندك، واختبار بطاقات سريع. تُحفظ على جهازك، وتُصدَّر كنسخة احتياطية.</p>
     <div class="panel">
       <div class="row">
-        <div class="field" style="flex:1 1 160px"><label for="word">الكلمة</label><input type="text" id="word" placeholder="مثال: der Termin"></div>
-        <div class="field" style="flex:1 1 200px"><label for="meaning">المعنى</label><input type="text" id="meaning" placeholder="مثال: الموعد"></div>
-        <div class="field" style="flex:2 1 220px"><label for="example">مثال في جملة <span class="hint">(اختياري)</span></label><input type="text" id="example" placeholder="Ich habe einen Termin um 10 Uhr."></div>
+        <div class="field" style="flex:1 1 160px"><label for="word">الكلمة</label><input type="text" id="word" placeholder="مثال: der Termin" aria-label="مثال: der Termin"></div>
+        <div class="field" style="flex:1 1 200px"><label for="meaning">المعنى</label><input type="text" id="meaning" placeholder="مثال: الموعد" aria-label="مثال: الموعد"></div>
+        <div class="field" style="flex:2 1 220px"><label for="example">مثال في جملة <span class="hint">(اختياري)</span></label><input type="text" id="example" placeholder="Ich habe einen Termin um 10 Uhr." aria-label="Ich habe einen Termin um 10 Uhr."></div>
       </div>
       <div class="actions">
         <button class="btn btn-primary" id="add" type="button">أضف الكلمة</button>
@@ -157,9 +159,19 @@
     a.download = 'miyar-vocab.json'; document.body.appendChild(a); a.click(); a.remove();
   });
   render(); paint();
-  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
-    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
-    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+  (function(){
+    var KEY = 'miyar.visits.v1', el = document.getElementById('visits');
+    function paint(v){ if (el) el.textContent = (typeof v === 'number') ? v.toLocaleString('ar-EG') : 'غير متاح'; }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { cached = null; }
+    if (cached && cached.t && (Date.now() - cached.t) < 900000) { paint(cached.v); return; }
+    fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+      .then(function(d){
+        if (d && typeof d.value === 'number') { paint(d.value); try { localStorage.setItem(KEY, JSON.stringify({v: d.value, t: Date.now()})); } catch(e) {} }
+        else paint(cached ? cached.v : null);
+      })
+      .catch(function(){ paint(cached ? cached.v : null); });
+  })();
 })();
 </script>
 </body>
