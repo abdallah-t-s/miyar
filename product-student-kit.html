@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حقيبة الطالب الجامعي — سبعة ملفات للبحث والمذاكرة | مِعيار</title>
 <meta name="description" content="حقيبة الطالب الجامعي: دليل إعداد البحث الجامعي، قالب تنظيم البحث، قالب المراجع، جدول مذاكرة، مخطط أسبوعي، دليل إدارة الوقت، وقائمة مراجعة قبل التسليم. ملفات جاهزة للتحميل.">
+<meta property="og:type" content="website">
 <link rel="canonical" href="https://abdallah-t-s.github.io/miyar/product-student-kit.html">
 <meta name="theme-color" content="#0A1733">
 <meta property="og:title" content="حقيبة الطالب الجامعي | مِعيار">
@@ -15,6 +16,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "CreativeWork", "name": "حقيبة الطالب الجامعي", "description": "سبعة ملفات جاهزة للبحث الجامعي والمذاكرة وتنظيم الوقت: دليل إعداد البحث، قالب تنظيم البحث، قالب المراجع، جدول مذاكرة، مخطط أسبوعي، دليل إدارة الوقت، وقائمة مراجعة قبل التسليم.", "brand": {"@type": "Brand", "name": "مِعيار | MIYAR"}, "inLanguage": "ar"}
 </script>
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
@@ -110,9 +112,19 @@
 </footer>
 <script src="core.js"></script>
 <script>
-fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
-  .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
-  .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+(function(){
+    var KEY = 'miyar.visits.v1', el = document.getElementById('visits');
+    function paint(v){ if (el) el.textContent = (typeof v === 'number') ? v.toLocaleString('ar-EG') : 'غير متاح'; }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { cached = null; }
+    if (cached && cached.t && (Date.now() - cached.t) < 900000) { paint(cached.v); return; }
+    fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+      .then(function(d){
+        if (d && typeof d.value === 'number') { paint(d.value); try { localStorage.setItem(KEY, JSON.stringify({v: d.value, t: Date.now()})); } catch(e) {} }
+        else paint(cached ? cached.v : null);
+      })
+      .catch(function(){ paint(cached ? cached.v : null); });
+  })();
 </script>
 </body>
 </html>
