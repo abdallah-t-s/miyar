@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حاسبة عامة — عمليات وأقواس وأس بلا تعقيد | مِعيار</title>
 <meta name="description" content="حاسبة بسيطة تدعم الأقواس والأس والأرقام العشرية، مع سجل لآخر العمليات وأزرار سريعة للموبايل.">
+<meta property="og:type" content="website">
 <link rel="canonical" href="https://abdallah-t-s.github.io/miyar/calculator.html">
 <meta name="theme-color" content="#0A1733">
 <meta property="og:title" content="حاسبة عامة — عمليات وأقواس وأس بلا تعقيد | مِعيار">
@@ -15,6 +16,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة عامة", "url": "https://abdallah-t-s.github.io/miyar/calculator.html", "description": "حاسبة بسيطة تدعم الأقواس والأس والأرقام العشرية، مع سجل لآخر العمليات وأزرار سريعة للموبايل.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "مِعيار | MIYAR"}}
 </script>
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
@@ -34,7 +36,7 @@
     <p>حاسبة تعمل بلا تحميل وبلا حساب: اكتب العملية أو استخدم الأزرار، والنتيجة تظهر مع سجل آخر عشر عمليات.</p>
     <div class="panel">
       <label for="expr">العملية الحسابية</label>
-      <input type="text" id="expr" dir="ltr" placeholder="مثال: (25+15)*3/4" style="font-family:ui-monospace,monospace;font-size:1.1rem">
+      <input type="text" id="expr" dir="ltr" placeholder="مثال: (25+15)*3/4" style="font-family:ui-monospace,monospace;font-size:1.1rem" aria-label="مثال: (25+15)*3/4">
       <div class="actions">
         <button class="btn btn-primary" id="eq" type="button">= احسب</button>
         <button class="btn btn-soft" id="clear" type="button">مسح</button>
@@ -114,9 +116,19 @@
       input.value += k; input.focus();
     });
   });
-  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
-    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
-    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+  (function(){
+    var KEY = 'miyar.visits.v1', el = document.getElementById('visits');
+    function paint(v){ if (el) el.textContent = (typeof v === 'number') ? v.toLocaleString('ar-EG') : 'غير متاح'; }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { cached = null; }
+    if (cached && cached.t && (Date.now() - cached.t) < 900000) { paint(cached.v); return; }
+    fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+      .then(function(d){
+        if (d && typeof d.value === 'number') { paint(d.value); try { localStorage.setItem(KEY, JSON.stringify({v: d.value, t: Date.now()})); } catch(e) {} }
+        else paint(cached ? cached.v : null);
+      })
+      .catch(function(){ paint(cached ? cached.v : null); });
+  })();
 })();
 </script>
 </body>
