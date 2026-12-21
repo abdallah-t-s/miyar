@@ -118,9 +118,9 @@
     } catch(e) { /* المتصفح لا يسمح بالصوت قبل تفاعل المستخدم */ }
   }
   function stop(){ running = false; if (tick) { clearInterval(tick); tick = null; } paint(); }
-  function switchPhase(){
+  function switchPhase(skipped){
     beep();
-    if (isWork) { done++; focusMin += Number(workEl.value) || 0; }
+    if (isWork && !skipped) { done++; focusMin += Number(workEl.value) || 0; }
     isWork = !isWork;
     remaining = (isWork ? Number(workEl.value) : Number(restEl.value)) * 60;
     paint();
@@ -146,7 +146,7 @@
   document.getElementById('start').addEventListener('click', start);
   document.getElementById('pause').addEventListener('click', function(){ stop(); });
   document.getElementById('reset').addEventListener('click', function(){ stop(); remaining = (Number(workEl.value) || 25) * 60; isWork = true; paint(); });
-  document.getElementById('skip').addEventListener('click', function(){ switchPhase(); });
+  document.getElementById('skip').addEventListener('click', function(){ switchPhase(true); });
   workEl.addEventListener('change', applyDurations);
   restEl.addEventListener('change', applyDurations);
   document.querySelectorAll('[data-preset]').forEach(function(b){
