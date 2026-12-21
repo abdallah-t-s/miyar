@@ -146,8 +146,14 @@ footer.site .cols div{max-width:46ch}
 @media (max-width:640px){
   body{font-size:16px}
   .hero{padding:38px 0 32px}
-  nav.top{font-size:.88rem}
-  nav.top a{padding:5px 8px}
+  header.site .bar{flex-wrap:wrap;padding-top:8px;padding-bottom:6px;row-gap:2px}
+  nav.top{font-size:.9rem;width:100%;order:3;margin-inline-start:0;flex-wrap:nowrap;overflow-x:auto;
+    scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px}
+  nav.top::-webkit-scrollbar{display:none}
+  nav.top a{padding:6px 9px;white-space:nowrap}
   .wrap{padding:0 14px}
+  h1{font-size:1.55rem}
+  .stats{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+  .stat b{font-size:1.3rem}
 }
 @media print{header.site,footer.site,.actions,nav.top{display:none}body{background:#fff}}
