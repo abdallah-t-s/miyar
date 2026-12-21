@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منظم الملاحظات — تصنيف وبحث وحفظ على جهازك | مِعيار</title>
 <meta name="description" content="أضف ملاحظاتك واصنّفها وابحث فيها، مع حفظ على جهازك وتصدير نسخة احتياطية. أداة عربية مجانية تعمل داخل المتصفح.">
+<meta property="og:type" content="website">
 <link rel="canonical" href="https://abdallah-t-s.github.io/miyar/notes.html">
 <meta name="theme-color" content="#0A1733">
 <meta property="og:title" content="منظم الملاحظات — تصنيف وبحث وحفظ على جهازك | مِعيار">
@@ -15,6 +16,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebApplication", "name": "منظم الملاحظات", "url": "https://abdallah-t-s.github.io/miyar/notes.html", "description": "أضف ملاحظاتك واصنّفها وابحث فيها، مع حفظ على جهازك وتصدير نسخة احتياطية. أداة عربية مجانية تعمل داخل المتصفح.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "مِعيار | MIYAR"}}
 </script>
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
@@ -34,8 +36,8 @@
     <p>ملاحظات مصنّفة وقابلة للبحث، تُحفظ في متصفحك. اكتب العنوان والتصنيف أولًا، ثم النص؛ ستجد ما تبحث عنه لاحقًا.</p>
     <div class="panel">
       <div class="row">
-        <div class="field" style="flex:2 1 200px"><label for="ntitle">عنوان الملاحظة</label><input type="text" id="ntitle" placeholder="مثال: أفكار الفصل الثالث"></div>
-        <div class="field" style="flex:1 1 140px"><label for="ntag">التصنيف</label><input type="text" id="ntag" placeholder="مثال: بحث"></div>
+        <div class="field" style="flex:2 1 200px"><label for="ntitle">عنوان الملاحظة</label><input type="text" id="ntitle" placeholder="مثال: أفكار الفصل الثالث" aria-label="مثال: أفكار الفصل الثالث"></div>
+        <div class="field" style="flex:1 1 140px"><label for="ntag">التصنيف</label><input type="text" id="ntag" placeholder="مثال: بحث" aria-label="مثال: بحث"></div>
       </div>
       <div class="field"><label for="nbody">الملاحظة</label><textarea id="nbody" style="min-height:110px" placeholder="اكتب ملاحظتك…"></textarea></div>
       <div class="actions">
@@ -46,7 +48,7 @@
 
     <div class="panel">
       <div class="row">
-        <div class="field" style="flex:2 1 220px"><label for="search">بحث</label><input type="text" id="search" placeholder="ابحث في العناوين والملاحظات والتصنيفات"></div>
+        <div class="field" style="flex:2 1 220px"><label for="search">بحث</label><input type="text" id="search" placeholder="ابحث في العناوين والملاحظات والتصنيفات" aria-label="ابحث في العناوين والملاحظات والتصنيفات"></div>
         <div class="field" style="flex:1 1 160px"><label for="filter">تصفية بالتصنيف</label><select id="filter"><option value="">كل التصنيفات</option></select></div>
       </div>
       <div class="stats">
@@ -143,9 +145,19 @@
     a.download = 'miyar-notes.json'; document.body.appendChild(a); a.click(); a.remove();
   });
   render();
-  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
-    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
-    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+  (function(){
+    var KEY = 'miyar.visits.v1', el = document.getElementById('visits');
+    function paint(v){ if (el) el.textContent = (typeof v === 'number') ? v.toLocaleString('ar-EG') : 'غير متاح'; }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { cached = null; }
+    if (cached && cached.t && (Date.now() - cached.t) < 900000) { paint(cached.v); return; }
+    fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+      .then(function(d){
+        if (d && typeof d.value === 'number') { paint(d.value); try { localStorage.setItem(KEY, JSON.stringify({v: d.value, t: Date.now()})); } catch(e) {} }
+        else paint(cached ? cached.v : null);
+      })
+      .catch(function(){ paint(cached ? cached.v : null); });
+  })();
 })();
 </script>
 </body>
