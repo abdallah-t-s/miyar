@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مخطط الأهداف — من هدف غامض إلى خطوات أسبوعية | مِعيار</title>
+<meta name="description" content="أداة لتحويل الهدف إلى معالم وخطوات أسبوعية: حدّد الهدف ومعالمه وتاريخه، وتابع نسبة الإنجاز.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/goals.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="مخطط الأهداف — من هدف غامض إلى خطوات أسبوعية | مِعيار">
+<meta property="og:description" content="أداة لتحويل الهدف إلى معالم وخطوات أسبوعية: حدّد الهدف ومعالمه وتاريخه، وتابع نسبة الإنجاز.">
+<meta property="og:url" href="https://abdallah-t-s.github.io/miyar/goals.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D9%85%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a><a href="path.html">المسارات</a><a href="store.html">المتجر</a><a href="search.html">بحث</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / مخطط الأهداف</p>
+    <h1>مخطط الأهداف</h1>
+    <p>الهدف الذي لا يُقسَّم إلى خطوات أسبوعية يبقى أمنية. هنا تكتب الهدف، ثم معالمه بتاريخ، ثم الخطوة الأولى هذا الأسبوع. النسبة تُحسب من المعالم المكتملة لا من شعورك.</p>
+    <div class="panel">
+      <div class="field"><label for="g-goal">الهدف بصيغة قابلة للقياس</label><input id="g-goal" type="text" placeholder="مثال: أسلّم مشروع التخرج قبل ٣٠ مايو"></div>
+      <div class="row">
+        <div class="field"><label for="g-date">تاريخ الاستحقاق</label><input id="g-date" type="date"></div>
+        <div class="field"><label for="g-why">لماذا هذا الهدف؟</label><input id="g-why" type="text" placeholder="جملة واحدة تمنعك من التخلي عنه"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="g-ms">معلم جديد</label><input id="g-ms" type="text" placeholder="مثال: مسودة كاملة"></div>
+        <div class="field"><label for="g-msdate">تاريخ المعلم</label><input id="g-msdate" type="date"></div>
+        <div class="field" style="flex:0 0 auto;align-self:flex-end"><button class="btn btn-primary" id="g-add" type="button">أضف معلمًا</button></div>
+      </div>
+      <p class="hint" id="g-msg" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><b id="g-pct">٠٪</b><span>إنجاز المعالم</span></div>
+        <div class="stat"><b id="g-done">٠</b><span>معالم مكتملة</span></div>
+        <div class="stat"><b id="g-days">—</b><span>يومًا متبقيًا</span></div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>✓</th><th>المعلم</th><th>التاريخ</th><th></th></tr></thead>
+        <tbody id="g-body"></tbody>
+      </table></div>
+      <p class="hint" id="g-next"></p>
+    </div>
+    <div class="note">المعلم يجب أن يكون شيئًا يمكن رؤيته: «مسودة كاملة» معلم، «تقدّم جيد» ليس معلمًا. اجعل بين كل معلمين أسبوعين على الأقل.</div>
+    <div class="tool-strip">
+      <a href="planner.html">المخطط الأسبوعي</a>
+      <a href="habits.html">متتبع العادات</a>
+      <a href="progress.html">لوحة التقدم</a>
+      <a href="path-productivity.html">مسار الإنتاجية</a>
+      <a href="library.html">المكتبة</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  var KEY = 'miyar.goals.v1';
+  var st = {goal: '', why: '', date: '', ms: []};
+  try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw) st = raw; } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} }
+  function esc(s){ return String(s||'').replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+  function paint(){
+    document.getElementById('g-goal').value = st.goal || '';
+    document.getElementById('g-why').value = st.why || '';
+    document.getElementById('g-date').value = st.date || '';
+    var tb = document.getElementById('g-body');
+    tb.innerHTML = st.ms.map(function(m, i){
+      return '<tr><td><input type="checkbox" data-i="' + i + '"' + (m.d ? ' checked' : '') + ' aria-label="إتمام ' + esc(m.t) + '"></td><td>' + esc(m.t) + '</td><td>' + (m.dt || '—') + '</td><td><button class="btn btn-soft" data-del="' + i + '" type="button" style="padding:4px 8px">حذف</button></td></tr>';
+    }).join('') || '<tr><td colspan="4">لا معالم بعد.</td></tr>';
+    var done = st.ms.filter(function(m){ return m.d; }).length;
+    var pct = st.ms.length ? Math.round(done / st.ms.length * 100) : 0;
+    document.getElementById('g-pct').textContent = pct + '٪';
+    document.getElementById('g-done').textContent = done;
+    if (st.date) {
+      var days = Math.ceil((new Date(st.date) - new Date()) / 86400000);
+      document.getElementById('g-days').textContent = days >= 0 ? days : 'انتهى';
+    } else document.getElementById('g-days').textContent = '—';
+    var next = st.ms.filter(function(m){ return !m.d; }).sort(function(a,b){ return (a.dt || '9999').localeCompare(b.dt || '9999'); })[0];
+    document.getElementById('g-next').textContent = next ? ('المعلم القادم: ' + next.t + (next.dt ? ' — ' + next.dt : '')) : (st.ms.length ? 'كل المعالم مكتملة.' : 'أضف أول معلم.');
+    tb.querySelectorAll('input[type=checkbox]').forEach(function(c){ c.addEventListener('change', function(){ st.ms[+c.dataset.i].d = c.checked; save(); paint(); }); });
+    tb.querySelectorAll('[data-del]').forEach(function(b){ b.addEventListener('click', function(){ st.ms.splice(+b.dataset.del, 1); save(); paint(); }); });
+  }
+  ['g-goal','g-why','g-date'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){ st[id === 'g-goal' ? 'goal' : (id === 'g-why' ? 'why' : 'date')] = document.getElementById(id).value; save(); });
+  });
+  document.getElementById('g-add').addEventListener('click', function(){
+    var t = document.getElementById('g-ms').value.trim();
+    if (!t) { document.getElementById('g-msg').textContent = 'اكتب اسم المعلم.'; return; }
+    st.ms.push({t: t, dt: document.getElementById('g-msdate').value, d: false});
+    document.getElementById('g-ms').value = ''; document.getElementById('g-msdate').value = '';
+    save(); paint(); document.getElementById('g-msg').textContent = 'أُضيف.';
+  });
+  paint();
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+})();
+</script>
+</body>
+</html>
