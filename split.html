@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تقسيم النصوص — إلى أجزاء بالكلمات أو الأحرف أو الفقرات | مِعيار</title>
 <meta name="description" content="قسّم نصًا طويلًا إلى أجزاء متساوية بعدد الكلمات أو الأحرف أو الفقرات، مع نسخ كل جزء بضغطة. أداة عربية مجانية.">
+<meta property="og:type" content="website">
 <link rel="canonical" href="https://abdallah-t-s.github.io/miyar/split.html">
 <meta name="theme-color" content="#0A1733">
 <meta property="og:title" content="تقسيم النصوص — إلى أجزاء بالكلمات أو الأحرف أو الفقرات | مِعيار">
@@ -15,6 +16,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebApplication", "name": "تقسيم النصوص", "url": "https://abdallah-t-s.github.io/miyar/split.html", "description": "قسّم نصًا طويلًا إلى أجزاء متساوية بعدد الكلمات أو الأحرف أو الفقرات، مع نسخ كل جزء بضغطة. أداة عربية مجانية.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "ar", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "مِعيار | MIYAR"}}
 </script>
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
@@ -110,9 +112,19 @@
       navigator.clipboard.writeText(t).then(function(){ b.textContent = 'تم النسخ'; setTimeout(function(){ b.textContent = 'نسخ'; }, 1500); });
     } else { msg.textContent = 'حدّد النص وانسخه يدويًا.'; }
   });
-  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
-    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
-    .catch(function(){ document.getElementById('visits').textContent = 'غير متاح'; });
+  (function(){
+    var KEY = 'miyar.visits.v1', el = document.getElementById('visits');
+    function paint(v){ if (el) el.textContent = (typeof v === 'number') ? v.toLocaleString('ar-EG') : 'غير متاح'; }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { cached = null; }
+    if (cached && cached.t && (Date.now() - cached.t) < 900000) { paint(cached.v); return; }
+    fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+      .then(function(d){
+        if (d && typeof d.value === 'number') { paint(d.value); try { localStorage.setItem(KEY, JSON.stringify({v: d.value, t: Date.now()})); } catch(e) {} }
+        else paint(cached ? cached.v : null);
+      })
+      .catch(function(){ paint(cached ? cached.v : null); });
+  })();
 })();
 </script>
 </body>
