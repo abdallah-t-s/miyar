@@ -117,12 +117,6 @@
     }
     return parts.join(' و');
   }
-  function currencyWord(n, c){
-    if(n===1) return c[1];
-    if(n===2) return c[2];
-    if(n>=3&&n<=10) return c[3];
-    return c[0];
-  }
   function tafqit(raw, ci){
     var s=String(raw||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/,/g,'').trim();
     if(!s||isNaN(parseFloat(s))) return 'أدخل رقمًا صحيحًا.';
@@ -132,8 +126,14 @@
     var whole=Math.floor(v), frac=Math.round((v-whole)*100);
     if(frac===100){ whole++; frac=0; }
     var c=CUR[ci]||CUR[0];
-    var txt=intWords(whole)+' '+currencyWord(whole,c);
-    if(frac>0) txt+=' و'+intWords(frac)+' '+(frac===1?c[5]:frac===2?c[6]:(frac>=3&&frac<=10?c[7]:c[4]));
+    function unit(n, forms){
+      if(n===1) return forms[0]+' واحد';
+      if(n===2) return forms[1];
+      if(n>=3&&n<=10) return intWords(n)+' '+forms[2];
+      return intWords(n)+' '+forms[3];
+    }
+    var txt=unit(whole, [c[0], c[1], c[2], c[3]]);
+    if(frac>0) txt+=' و'+unit(frac, [c[4], c[5], c[6], c[7]]);
     return 'فقط '+txt+' لا غير';
   }
   el('t-go').addEventListener('click',function(){
