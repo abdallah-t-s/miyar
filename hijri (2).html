@@ -105,7 +105,7 @@
     if(hy===null||hm===null||hd===null||hm<1||hm>12||hd<1||hd>30){ out.textContent='أدخل سنة وشهرًا (١–١٢) ويومًا (١–٣٠).'; return; }
     var gy=Math.round(hy*0.97023+621.57);
     var base=Date.UTC(gy, hm-1, hd, 12);
-    for(var off=0; off<=120; off++){
+    for(var off=0; off<=220; off++){
       var cands = off===0?[0]:[off,-off];
       for(var k=0;k<cands.length;k++){
         var d=new Date(base+cands[k]*86400000), h=hijri(d);
