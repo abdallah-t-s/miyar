@@ -156,6 +156,11 @@ footer.site .cols div{max-width:46ch}
   .stats{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
   .stat b{font-size:1.3rem}
 }
+/* الشاشات الضيقة (360–430px): ستة روابط الهيدر في صف واحد بلا قصّ */
+@media (max-width:430px){
+  nav.top{font-size:.84rem;gap:4px}
+  nav.top a{padding:6px 5px}
+}
 @media print{header.site,footer.site,.actions,nav.top{display:none}body{background:#fff}}
 
 /* batch 2: diff, timer, habits, strips */
