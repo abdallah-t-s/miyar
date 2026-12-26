@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنقية النص العربي — تشكيل وهمزات وأرقام | مِعيار</title>
+<meta name="description" content="أداة لتوحيد النص العربي: إزالة التشكيل والتطويل، توحيد الألف والياء والتاء المربوطة، وتحويل الأرقام بين العربية واللاتينية.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/arabic.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="تنقية النص العربي — تشكيل وهمزات وأرقام | مِعيار">
+<meta property="og:description" content="أداة لتوحيد النص العربي: إزالة التشكيل والتطويل، توحيد الألف والياء والتاء المربوطة، وتحويل الأرقام بين العربية واللاتينية.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/arabic.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D9%85%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a><a href="path.html">المسارات</a><a href="store.html">المتجر</a><a href="search.html">بحث</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / تنقية النص العربي</p>
+    <h1>تنقية النص العربي وتوحيده</h1>
+    <p>البحث في نص عربي يفشل كثيرًا لأن الكلمة نفسها مكتوبة بصيغتين: «إبراهيم» و«ابراهيم». هذه الأداة تعيد النص إلى صورة واحدة تصلح للبحث والمقارنة.</p>
+
+    <div class="panel">
+      <div class="row">
+        <div class="field" style="flex:1 1 100%"><label for="r-in">النص الأصلي</label><textarea id="r-in" rows="6" placeholder="الصق النص هنا…"></textarea></div>
+      </div>
+      <div class="row" style="gap:18px">
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="r-diac" checked> إزالة التشكيل والتطويل</label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="r-alef" checked> توحيد الألف (أ إ آ ← ا)</label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="r-ya" checked> توحيد الياء (ى ← ي)</label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="r-ta"> توحيد التاء المربوطة (ة ← ه)</label>
+      </div>
+      <div class="row">
+        <div class="field"><label for="r-digits">الأرقام</label>
+          <select id="r-digits">
+            <option value="keep">اتركها كما هي</option>
+            <option value="latin">حوّلها إلى لاتينية (0-9)</option>
+            <option value="arabic">حوّلها إلى عربية (٠-٩)</option>
+          </select>
+        </div>
+        <div class="field" style="flex:0 0 auto;align-self:flex-end"><button class="btn btn-soft" id="r-copy" type="button">انسخ الناتج</button></div>
+      </div>
+      <p class="hint" id="r-stat"></p>
+    </div>
+    <div class="panel">
+      <h2 style="font-size:1.15rem">الناتج</h2>
+      <div class="output" id="r-out" style="white-space:pre-wrap;min-height:80px"></div>
+    </div>
+    <div class="note">التوحيد مفيد للبحث والمقارنة: «إبراهيم» و«ابراهيم» و«إبراهىم» تصبح صورة واحدة. لكنه لا يصلح للنص المنشور؛ استخدمه على نسخة للبحث لا على الأصل.</div>
+
+    <div class="tool-strip">
+      <a href="clean.html">منظّف النصوص</a>
+      <a href="diff.html">مقارنة نصين</a>
+      <a href="words.html">عدّاد الكلمات</a>
+      <a href="article-sources.html">دليل المصادر</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function num(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?null:v; }
+  function el(id){ return document.getElementById(id); }
+  function store(key, fallback){
+    try { return JSON.parse(localStorage.getItem(key)||'null') || fallback; } catch(e){ return fallback; }
+  }
+  function persist(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+
+(function(){
+  var IN=el('r-in'), OUT=el('r-out');
+  function run(){
+    var t=IN.value;
+    if(el('r-diac').checked) t=t.replace(/[\u064B-\u0652\u0670\u0640]/g,'');
+    if(el('r-alef').checked) t=t.replace(/[أإآٱ]/g,'ا');
+    if(el('r-ya').checked) t=t.replace(/ى/g,'ي');
+    if(el('r-ta').checked) t=t.replace(/ة/g,'ه');
+    var mode=el('r-digits').value;
+    if(mode==='latin') t=t.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});
+    if(mode==='arabic') t=t.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});
+    OUT.textContent=t;
+    var before=IN.value.length, after=t.length;
+    el('r-stat').textContent = before ? ('عدد الحروف: '+before+' ← '+after+(after<before?(' (حُذف '+(before-after)+')'):'')) : '';
+  }
+  ['r-in','r-diac','r-alef','r-ya','r-ta','r-digits'].forEach(function(id){
+    var e=el(id); e.addEventListener('input',run); e.addEventListener('change',run);
+  });
+  el('r-copy').addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(OUT.textContent).then(function(){ el('r-copy').textContent='نُسخ'; setTimeout(function(){ el('r-copy').textContent='انسخ الناتج'; },1200); }); }
+  });
+  run();
+  
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ var e=document.getElementById('visits'); if(e) e.textContent='غير متاح'; });
+
+})();
+
+</script>
+</body>
+</html>

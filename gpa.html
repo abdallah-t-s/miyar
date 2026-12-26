@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة المعدل التراكمي — فصلي وتراكمي بالساعات | مِعيار</title>
+<meta name="description" content="أداة لحساب المعدل الفصلي والتراكمي من التقديرات والساعات المعتمدة، مع إدخال معدلك السابق لمعرفة معدلك بعد الفصل.">
+<link rel="canonical" href="https://abdallah-t-s.github.io/miyar/gpa.html">
+<meta name="theme-color" content="#0A1733">
+<meta property="og:title" content="حاسبة المعدل التراكمي — فصلي وتراكمي بالساعات | مِعيار">
+<meta property="og:description" content="أداة لحساب المعدل الفصلي والتراكمي من التقديرات والساعات المعتمدة، مع إدخال معدلك السابق لمعرفة معدلك بعد الفصل.">
+<meta property="og:url" content="https://abdallah-t-s.github.io/miyar/gpa.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D9%85%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="logo">م</span> مِعيار</a>
+    <nav class="top" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a><a href="tools.html" aria-current="page">الأدوات</a><a href="library.html">المكتبة</a><a href="path.html">المسارات</a><a href="store.html">المتجر</a><a href="search.html">بحث</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="tools.html">الأدوات</a> / حاسبة المعدل</p>
+    <h1>حاسبة المعدل التراكمي</h1>
+    <p>المعدل ليس متوسطًا عاديًا: كل مادة تزن بعدد ساعاتها. هذه الأداة تحسب معدل الفصل ثم تدمجه مع معدلك السابق لتخرج بمعدلك التراكمي.</p>
+
+    <div class="panel">
+      <div class="row">
+        <div class="field"><label for="g-name">المادة</label><input id="g-name" type="text" placeholder="مثال: مدخل إلى علم النفس"></div>
+        <div class="field"><label for="g-hours">الساعات المعتمدة</label><input id="g-hours" type="number" min="0" max="12" step="0.5" placeholder="3"></div>
+        <div class="field"><label for="g-grade">التقدير</label>
+          <select id="g-grade">
+            <option value="4">A — 4.00</option><option value="3.7">A− — 3.70</option>
+            <option value="3.3">B+ — 3.30</option><option value="3">B — 3.00</option>
+            <option value="2.7">B− — 2.70</option><option value="2.3">C+ — 2.30</option>
+            <option value="2">C — 2.00</option><option value="1.7">C− — 1.70</option>
+            <option value="1.3">D+ — 1.30</option><option value="1">D — 1.00</option>
+            <option value="0">F — 0.00</option>
+          </select>
+        </div>
+        <div class="field" style="flex:0 0 auto;align-self:flex-end"><button class="btn btn-primary" id="g-add" type="button">أضف مادة</button></div>
+      </div>
+      <p class="hint" id="g-msg" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <div class="table-wrap"><table>
+        <thead><tr><th>المادة</th><th>الساعات</th><th>النقاط</th><th>النقاط × الساعات</th><th></th></tr></thead>
+        <tbody id="g-body"></tbody>
+      </table></div>
+      <p id="g-term" style="font-weight:700;margin-top:12px"></p>
+    </div>
+    <div class="panel">
+      <h2 style="font-size:1.15rem">المعدل التراكمي</h2>
+      <div class="row">
+        <div class="field"><label for="g-oldgpa">معدلك قبل هذا الفصل</label><input id="g-oldgpa" type="number" min="0" max="4" step="0.01" placeholder="2.85"></div>
+        <div class="field"><label for="g-oldh">الساعات المنجزة قبل هذا الفصل</label><input id="g-oldh" type="number" min="0" step="1" placeholder="60"></div>
+      </div>
+      <p id="g-cum" style="font-weight:700"></p>
+    </div>
+    <div class="note">النقاط محسوبة على مقياس ٤ نقاط الشائع. بعض الجامعات المصرية تستخدم النسبة المئوية أو مقياسًا مختلفًا للتقديرات، فتحقق من لائحة كليتك قبل الاعتماد على الرقم.</div>
+
+    <div class="tool-strip">
+      <a href="graduation.html">خطة التخرج</a>
+      <a href="weighted-grade.html">الدرجة الموزونة</a>
+      <a href="progress.html">حاسبة التقدم</a>
+      <a href="article-studyplan.html">دليل خطة المذاكرة</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">مِعيار | MIYAR</strong><p style="margin:6px 0 0">أدوات رقمية عربية مجانية تعمل داخل المتصفح.</p></div>
+    <div><p style="margin:0">زيارات هذه الصفحة: <span class="counter" id="visits">…</span></p></div>
+  </div>
+</footer>
+<script src="core.js"></script>
+<script>
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function num(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?null:v; }
+  function el(id){ return document.getElementById(id); }
+  function store(key, fallback){
+    try { return JSON.parse(localStorage.getItem(key)||'null') || fallback; } catch(e){ return fallback; }
+  }
+  function persist(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+
+(function(){
+  var KEY='miyar.gpa.v1';
+  var rows=store(KEY, []);
+  var POINTS={};
+  function paint(){
+    var tb=el('g-body'), hrs=0, pts=0;
+    tb.innerHTML = rows.map(function(r,i){
+      hrs+=(+r.h||0); pts+=(+r.h||0)*(+r.p||0);
+      return '<tr><td>'+esc(r.n)+'</td><td>'+r.h+'</td><td>'+(+r.p).toFixed(2)+'</td><td>'+((+r.h)*(+r.p)).toFixed(2)+'</td>'+
+        '<td><button class="btn btn-soft" data-del="'+i+'" type="button" style="padding:4px 8px">حذف</button></td></tr>';
+    }).join('') || '<tr><td colspan="5">لا مواد بعد.</td></tr>';
+    var gpa = hrs ? pts/hrs : 0;
+    el('g-term').textContent = hrs ? ('معدل الفصل: '+gpa.toFixed(2)+' من ٤ · الساعات: '+hrs+' · مجموع النقاط: '+pts.toFixed(2)) : 'أضف مادة لحساب معدل الفصل.';
+    var oldG=num('g-oldgpa'), oldH=num('g-oldh');
+    var out=el('g-cum');
+    if(oldG!==null && oldH!==null && hrs){
+      var totH=oldH+hrs, totP=oldG*oldH+pts;
+      out.textContent='المعدل التراكمي بعد هذا الفصل: '+(totP/totH).toFixed(2)+' · إجمالي الساعات: '+totH;
+    } else out.textContent='أدخل معدلك السابق وساعاته لحساب المعدل التراكمي.';
+    tb.querySelectorAll('[data-del]').forEach(function(b){ b.addEventListener('click',function(){ rows.splice(+b.dataset.del,1); persist(KEY,rows); paint(); }); });
+  }
+  el('g-add').addEventListener('click',function(){
+    var n=el('g-name').value.trim(), h=num('g-hours'), p=parseFloat(el('g-grade').value);
+    if(!n||h===null||h<=0){ el('g-msg').textContent='اكتب اسم المادة وعدد ساعاتها.'; return; }
+    rows.push({n:n,h:h,p:p}); persist(KEY,rows); paint();
+    el('g-name').value=''; el('g-hours').value=''; el('g-msg').textContent='أُضيفت.';
+  });
+  ['g-oldgpa','g-oldh'].forEach(function(id){ el(id).addEventListener('input',paint); });
+  paint();
+  
+  fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
+    .then(function(d){ if (d && typeof d.value === 'number') document.getElementById('visits').textContent = d.value.toLocaleString('ar-EG'); })
+    .catch(function(){ var e=document.getElementById('visits'); if(e) e.textContent='غير متاح'; });
+
+})();
+
+</script>
+</body>
+</html>
