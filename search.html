@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>البحث في مِعيار — أدوات وأدلة ومسارات</title>
-<meta name="description" content="ابحث في كل صفحات مِعيار: ٣٠ أداة، ٩ أدلة، ٣ مسارات تعلم، و٤ منتجات رقمية. ابحث بالكلمة أو صفِّ النتائج حسب النوع.">
+<title>البحث في مِعيار — أدوات وأدلة ومسارات وتصنيفات</title>
+<meta name="description" content="بحث واحد داخل مِعيار: ٥٠ أداة، ٢٧ دليلًا، ٦ مسارات، ٤ ملفات، و٧ تصنيفات. ابحث بكلمة، أو صفِّ النتائج بالنوع وبالموضوع، ويتجاهل البحث الهمزات والتاء المربوطة.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://abdallah-t-s.github.io/miyar/search.html">
 <meta name="theme-color" content="#0A1733">
 <meta property="og:title" content="البحث في مِعيار">
-<meta property="og:description" content="بحث واحد في الأدوات والأدلة والمسارات والمنتج.">
+<meta property="og:description" content="بحث واحد في الأدوات والأدلة والمسارات والملفات، مع تصفية بالنوع وبالتصنيف.">
 <meta property="og:url" content="https://abdallah-t-s.github.io/miyar/search.html">
 <meta name="robots" content="noindex,follow">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3Eم%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C4CF1'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3E%D9%85%3C/text%3E%3C/svg%3E">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebPage", "name": "البحث في مِعيار — أدوات وأدلة ومسارات", "description": "ابحث في كل صفحات مِعيار: ٣٠ أداة، ٩ أدلة، ٣ مسارات تعلم، و٤ منتجات رقمية. ابحث بالكلمة أو صفِّ النتائج حسب النوع.", "url": "https://abdallah-t-s.github.io/miyar/search.html", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "name": "مِعيار | MIYAR", "url": "https://abdallah-t-s.github.io/miyar/"}}
+{"@context": "https://schema.org", "@type": "WebPage", "name": "البحث في مِعيار", "description": "بحث واحد داخل مِعيار في الأدوات والأدلة والمسارات والملفات، مع تصفية بالنوع وبالتصنيف.", "url": "https://abdallah-t-s.github.io/miyar/search.html", "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "name": "مِعيار | MIYAR", "url": "https://abdallah-t-s.github.io/miyar/"}}
 </script>
 </head>
 <body>
@@ -34,19 +34,21 @@
   <div class="wrap">
     <p class="crumbs"><a href="index.html">الرئيسية</a> / البحث</p>
     <h1>البحث في مِعيار</h1>
-    <p>ابحث في كل صفحات الموقع: الأدوات، الأدلة، المسارات، والمنتجات. النتائج تظهر أثناء الكتابة.</p>
+    <p>ابحث في كل صفحات الموقع: الأدوات، الأدلة، المسارات، الملفات، والتصنيفات. النتائج تظهر أثناء الكتابة، والبحث يتجاهل الهمزات والتاء المربوطة والتشكيل، فـ«مذاكره» تجد «مذاكرة»، و«ادوات» تجد «الأدوات».</p>
 
     <div class="panel">
       <label for="q">كلمة البحث</label>
-      <input type="text" id="q" placeholder="مثال: مراجع، بطاقات، وحدات، بحث جامعي…" autocomplete="off" aria-label="مثال: مراجع، بطاقات، وحدات، بحث جامعي…">
+      <input type="text" id="q" placeholder="مثال: مراجع، بطاقات، وحدات، غياب، ألمانية…" autocomplete="off" spellcheck="false">
       <div class="actions" id="chips">
-        <button class="btn btn-soft" data-k="" type="button">الكل</button>
-        <button class="btn btn-soft" data-k="أداة" type="button">الأدوات</button>
-        <button class="btn btn-soft" data-k="دليل" type="button">الأدلة</button>
-        <button class="btn btn-soft" data-k="مسار" type="button">المسارات</button>
-        <button class="btn btn-soft" data-k="منتج" type="button">المنتجات</button>
-        <button class="btn btn-soft" data-k="صفحة" type="button">صفحات أخرى</button>
+        <button class="btn btn-soft" data-k="" type="button" aria-pressed="true">الكل</button>
+        <button class="btn btn-soft" data-k="أداة" type="button" aria-pressed="false">الأدوات</button>
+        <button class="btn btn-soft" data-k="دليل" type="button" aria-pressed="false">الأدلة</button>
+        <button class="btn btn-soft" data-k="مسار" type="button" aria-pressed="false">المسارات</button>
+        <button class="btn btn-soft" data-k="منتج" type="button" aria-pressed="false">الملفات</button>
+        <button class="btn btn-soft" data-k="تصنيف" type="button" aria-pressed="false">التصنيفات</button>
+        <button class="btn btn-soft" data-k="صفحة" type="button" aria-pressed="false">صفحات أخرى</button>
       </div>
+      <div class="actions" id="tchips" aria-label="تصفية بالموضوع"></div>
       <p class="hint" id="msg" aria-live="polite"></p>
     </div>
 
@@ -62,48 +64,340 @@
 </footer>
 <script src="core.js"></script>
 <script>
-(function(){
-  var index = [], kind = '', msg = document.getElementById('msg');
-  function esc(s){ return String(s).replace(/[<>&]/g, function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]; }); }
-  function render(){
-    var q = document.getElementById('q').value.trim().toLowerCase();
-    var list = index.filter(function(it){
-      if (kind && it.k !== kind) return false;
-      if (!q) return true;
-      return (it.t + ' ' + it.h + ' ' + it.d).toLowerCase().indexOf(q) !== -1;
-    });
-    document.getElementById('results').innerHTML = list.length ? list.map(function(it){
-      return '<article class="tool-card" style="margin-bottom:12px"><span class="pill">' + it.k + '</span>' +
-        '<h3><a href="' + it.u + '">' + esc(it.h) + '</a></h3><p>' + esc(it.d) + '</p>' +
-        '<a class="stretch" href="' + it.u + '">افتح ←</a></article>';
-    }).join('') : '<p class="hint">لا نتائج مطابقة. جرّب كلمة أقصر.</p>';
-    msg.textContent = list.length + ' نتيجة' + (kind ? ' في ' + kind : '') + (q ? ' عن «' + q + '»' : '');
+/* مِعيار — نواة البحث الداخلي: تطبيع عربي، تجذيع خفيف، وترتيب بالصلة.
+   تُستخدم في search.html وتُختبر في Node. */
+(function (root) {
+  'use strict';
+
+  var DIACRITICS = /[\u064B-\u0652\u0670\u0640]/g;
+  var AR_DIGITS = /[\u0660-\u0669]/g;
+  var FA_DIGITS = /[\u06F0-\u06F9]/g;
+  var PREFIXES = ['وال', 'بال', 'كال', 'فال', 'ال', 'لل'];
+  var SUFFIXES = ['ات', 'ون', 'ين', 'ان', 'ها', 'هم', 'كم', 'نا', 'ه', 'ي'];
+  var SPLIT = /[^\p{L}\p{N}]+/u;
+
+  function norm(s) {
+    return String(s == null ? '' : s)
+      .replace(DIACRITICS, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/ؤ/g, 'و')
+      .replace(/ئ/g, 'ي')
+      .replace(AR_DIGITS, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x0660 + 48); })
+      .replace(FA_DIGITS, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x06F0 + 48); })
+      .toLowerCase();
   }
-  document.getElementById('q').addEventListener('input', render);
-  document.getElementById('chips').addEventListener('click', function(e){
-    if (!e.target.dataset.k && e.target.dataset.k !== '') return;
-    kind = e.target.dataset.k;
-    [].slice.call(document.querySelectorAll('#chips .btn')).forEach(function(b){
-      b.style.background = b.dataset.k === kind ? '#EEF0FE' : '#fff';
-      b.style.borderColor = b.dataset.k === kind ? '#CFC6FB' : '';
+
+  function stem(w) {
+    var t = w, prev = null, i;
+    while (prev !== t) {
+      prev = t;
+      for (i = 0; i < PREFIXES.length; i++) {
+        var p = PREFIXES[i];
+        if (t.length > p.length + 2 && t.indexOf(p) === 0) { t = t.slice(p.length); break; }
+      }
+    }
+    for (i = 0; i < SUFFIXES.length; i++) {
+      var x = SUFFIXES[i];
+      if (t.length > x.length + 2 && t.slice(-x.length) === x) { t = t.slice(0, -x.length); break; }
+    }
+    return t;
+  }
+
+  function skel(w) {
+    return w.replace(/[اويء]/g, '');
+  }
+
+  function tokens(s) {
+    var n = norm(s);
+    var parts = n.split(SPLIT);
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!p) continue;
+      if (p.length === 1 && !/[0-9]/.test(p)) continue;
+      out.push(p);
+    }
+    return out;
+  }
+
+  function stems(list) {
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var s = stem(list[i]);
+      if (s.length < 2) continue;
+      out.push({ s: s, k: skel(s) });
+    }
+    return out;
+  }
+
+  function prefixMatch(a, b) {
+    if (!a || !b) return false;
+    if (a.length < 2 || b.length < 2) return a === b;
+    return a.indexOf(b) === 0 || b.indexOf(a) === 0;
+  }
+
+  function fieldScore(qt, field) {
+    var best = 0;
+    for (var i = 0; i < field.length; i++) {
+      var t = field[i];
+      if (t.s === qt.s) return 2;
+      if (best < 1.6 && prefixMatch(t.s, qt.s)) best = 1.6;
+      else if (best < 1.2 && qt.k && t.k && qt.k === t.k) best = 1.2;
+      else if (best < 1 && qt.k && t.k && prefixMatch(t.k, qt.k)) best = 1;
+    }
+    return best;
+  }
+
+  var WEIGHTS = { title: 6, head: 5, kw: 4, desc: 2 };
+  var KIND_ORDER = ['أداة', 'دليل', 'مسار', 'منتج', 'تصنيف', 'صفحة'];
+
+  function prep(index) {
+    var out = [];
+    for (var i = 0; i < index.length; i++) {
+      var it = index[i] || {};
+      var cat = it.cname || '';
+      out.push({
+        it: it,
+        title: stems(tokens(it.h || '')),
+        head: stems(tokens(it.t || '')),
+        kw: stems(tokens((it.w || '') + ' ' + cat)),
+        desc: stems(tokens(it.d || '')),
+        ntitle: norm(it.h || ''),
+        ndesc: norm(it.d || ''),
+        order: i
+      });
+    }
+    return out;
+  }
+
+  function search(index, opts) {
+    opts = opts || {};
+    var q = String(opts.q == null ? '' : opts.q).trim();
+    var kind = opts.kind || '';
+    var cat = opts.cat || '';
+    var prepared = opts.prepared || prep(index);
+    var qn = norm(q).replace(/\s+/g, ' ').trim();
+    var qts = [];
+    var raw = tokens(q);
+    for (var i = 0; i < raw.length; i++) {
+      var s = stem(raw[i]);
+      if (s.length < 2) continue;
+      qts.push({ s: s, k: skel(s), raw: raw[i] });
+    }
+
+    var hits = [];
+    for (var d = 0; d < prepared.length; d++) {
+      var doc = prepared[d];
+      if (kind && doc.it.k !== kind) continue;
+      if (cat && doc.it.c !== cat) continue;
+
+      if (!qts.length) {
+        hits.push({ it: doc.it, score: 0, matched: 0, order: doc.order });
+        continue;
+      }
+
+      var score = 0, matched = 0;
+      for (var j = 0; j < qts.length; j++) {
+        var qt = qts[j];
+        var best = 0, field, fscore;
+        for (field in WEIGHTS) {
+          fscore = fieldScore(qt, doc[field]) * WEIGHTS[field];
+          if (fscore > best) best = fscore;
+        }
+        if (best > 0) { matched++; score += best; }
+      }
+      if (!matched) continue;
+      if (qn.length > 2) {
+        if (doc.ntitle.indexOf(qn) !== -1) score += 8;
+        else if (doc.ndesc.indexOf(qn) !== -1) score += 3;
+      }
+      hits.push({ it: doc.it, score: score, matched: matched, order: doc.order });
+    }
+
+    var allMatched = false;
+    if (qts.length) {
+      for (var h = 0; h < hits.length; h++) { if (hits[h].matched === qts.length) { allMatched = true; break; } }
+    }
+    var results = allMatched ? hits.filter(function (x) { return x.matched === qts.length; }) : hits;
+
+    results.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      if (b.matched !== a.matched) return b.matched - a.matched;
+      var ka = KIND_ORDER.indexOf(a.it.k), kb = KIND_ORDER.indexOf(b.it.k);
+      if (ka === -1) ka = 99;
+      if (kb === -1) kb = 99;
+      if (ka !== kb) return ka - kb;
+      return String(a.it.h).localeCompare(String(b.it.h), 'ar');
     });
+
+    return { results: results, total: results.length, tokens: qts, allMatched: allMatched, matchedAnything: hits.length > 0 };
+  }
+
+  var api = { search: search, prep: prep, norm: norm, stem: stem, tokens: tokens };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.MIYAR_SEARCH = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+(function () {
+  var CATS = [['research', 'البحث والتوثيق'], ['study', 'الدراسة والمراجعة'], ['time', 'الوقت والإنتاجية'],
+    ['writing', 'الكتابة والنصوص'], ['work', 'العمل والمشاريع'], ['german', 'الألمانية واللغات'],
+    ['math', 'الحساب والقياس']];
+  var CATNAME = {};
+  CATS.forEach(function (c) { CATNAME[c[0]] = c[1]; });
+
+  var index = [], prepared = [], kind = '', cat = '', ready = false;
+  var input = document.getElementById('q');
+  var msg = document.getElementById('msg');
+  var out = document.getElementById('results');
+  var chips = document.getElementById('chips');
+  var tchips = document.getElementById('tchips');
+  var S = window.MIYAR_SEARCH;
+
+  function esc(s) {
+    return String(s).replace(/[<>&"]/g, function (c) {
+      return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c];
+    });
+  }
+  function num(n) { try { return n.toLocaleString('ar-EG'); } catch (e) { return String(n); } }
+
+  function counts() {
+    var m = {};
+    index.forEach(function (it) { if (it.c) m[it.c] = (m[it.c] || 0) + 1; });
+    return m;
+  }
+
+  function paintChips() {
+    [].slice.call(chips.querySelectorAll('.btn')).forEach(function (b) {
+      var on = b.getAttribute('data-k') === kind;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.background = on ? '#E3E4FD' : '#fff';
+      b.style.borderColor = on ? '#CFC6FB' : '';
+    });
+    [].slice.call(tchips.querySelectorAll('.btn')).forEach(function (b) {
+      var on = b.getAttribute('data-c') === cat;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.background = on ? '#E3E4FD' : '#fff';
+      b.style.borderColor = on ? '#CFC6FB' : '';
+    });
+  }
+
+  function card(it) {
+    var pill = '<span class="pill">' + esc(it.k) + '</span>';
+    var topic = it.c ? '<a class="hint" style="margin-inline-start:8px" href="' + it.c + '.html">' + esc(CATNAME[it.c] || '') + '</a>' : '';
+    return '<article class="tool-card" style="margin-bottom:12px">' + pill + topic +
+      '<h3><a href="' + esc(it.u) + '">' + esc(it.h) + '</a></h3><p>' + esc(it.d) + '</p>' +
+      '<a class="stretch" href="' + esc(it.u) + '">افتح ←</a></article>';
+  }
+
+  function browse() {
+    var m = counts();
+    var cards = CATS.map(function (c) {
+      return '<article class="tool-card"><span class="pill">' + num(m[c[0]] || 0) + ' صفحة</span>' +
+        '<h3><a href="' + c[0] + '.html">' + c[1] + '</a></h3>' +
+        '<p>كل ما يخص هذا الموضوع: الأدلة والأدوات والمسارات والملفات في صفحة واحدة.</p>' +
+        '<a class="stretch" href="' + c[0] + '.html">افتح التصنيف ←</a></article>';
+    });
+    out.innerHTML = '<section><div class="section-head"><h2>تصفح بالموضوع</h2>' +
+      '<p>سبعة تصنيفات تجمع الموقع كله. أو اكتب كلمة في الأعلى.</p></div>' +
+      '<div class="grid">' + cards.join('') + '</div></section>';
+    msg.textContent = num(index.length) + ' صفحة في الفهرس، موزّعة على سبعة تصنيفات.';
+  }
+
+  function render() {
+    if (!ready) return;
+    paintChips();
+    var q = input.value.trim();
+    var res = S.search(index, { q: q, kind: kind, cat: cat, prepared: prepared });
+    var list = res.results;
+
+    if (!q && !kind && !cat) { browse(); writeURL(); return; }
+
+    if (!list.length) {
+      out.innerHTML = '<p class="hint">لا نتائج مطابقة. جرّب كلمة أقصر، أو ابحث في <a href="topics.html">التصنيفات</a>.</p>';
+      msg.textContent = 'لا نتائج عن «' + q + '».';
+      writeURL();
+      return;
+    }
+
+    var shown = list.slice(0, 60);
+    out.innerHTML = '<section><div class="grid">' + shown.map(function (r) { return card(r.it); }).join('') +
+      '</div></section>';
+    if (list.length > shown.length) {
+      out.innerHTML += '<p class="hint">تظهر أول ' + num(shown.length) + ' نتيجة من ' + num(list.length) +
+        '. أضف كلمة أو صفِّ بالتصنيف لتضييق النتائج.</p>';
+    }
+    var where = kind ? ' في ' + kind : '';
+    if (cat) where += ' داخل ' + (CATNAME[cat] || cat);
+    msg.textContent = num(list.length) + ' نتيجة' + where + (q ? ' عن «' + q + '»' : '') +
+      (q && !res.allMatched ? ' — بعض النتائج تطابق جزءًا من الكلمات فقط' : '');
+    writeURL();
+  }
+
+  function writeURL() {
+    if (!window.history || !history.replaceState) return;
+    var p = [];
+    if (input.value.trim()) p.push('q=' + encodeURIComponent(input.value.trim()));
+    if (kind) p.push('k=' + encodeURIComponent(kind));
+    if (cat) p.push('c=' + encodeURIComponent(cat));
+    try { history.replaceState(null, '', p.length ? '?' + p.join('&') : location.pathname); } catch (e) {}
+  }
+
+  function readURL() {
+    var p = new URLSearchParams(location.search);
+    var q = p.get('q') || '';
+    var k = p.get('k') || '';
+    var c = p.get('c') || '';
+    if (q) input.value = q;
+    if (k) kind = k;
+    if (c && CATNAME[c]) cat = c;
+  }
+
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Escape') { input.value = ''; render(); } });
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-k]');
+    if (!b) return;
+    kind = b.getAttribute('data-k');
     render();
   });
-  fetch('search-index.json').then(function(r){ return r.json(); }).then(function(d){
-    index = d || []; render();
-  }).catch(function(){ msg.textContent = 'تعذّر تحميل فهرس البحث.'; });
-  (function(){
+  tchips.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-c]');
+    if (!b) return;
+    cat = b.getAttribute('data-c');
+    render();
+  });
+
+  fetch('search-index.json').then(function (r) { return r.json(); }).then(function (d) {
+    index = (d || []).map(function (it) { it.cname = CATNAME[it.c] || ''; return it; });
+    prepared = S.prep(index);
+    ready = true;
+    tchips.innerHTML = '<button class="btn btn-soft" data-c="" type="button">كل المواضيع</button>' +
+      CATS.map(function (c) {
+        return '<button class="btn btn-soft" data-c="' + c[0] + '" type="button">' + c[1] + '</button>';
+      }).join('');
+    readURL();
+    render();
+  }).catch(function () {
+    msg.textContent = 'تعذّر تحميل فهرس البحث.';
+    out.innerHTML = '<p class="hint">افتح <a href="topics.html">التصنيفات</a> للوصول إلى كل الصفحات.</p>';
+  });
+
+  (function () {
     var KEY = 'miyar.visits.v1', el = document.getElementById('visits');
-    function paint(v){ if (el) el.textContent = (typeof v === 'number') ? v.toLocaleString('ar-EG') : 'غير متاح'; }
+    function paint(v) { if (el) el.textContent = (typeof v === 'number') ? v.toLocaleString('ar-EG') : 'غير متاح'; }
     var cached = null;
-    try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { cached = null; }
+    try { cached = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { cached = null; }
     if (cached && cached.t && (Date.now() - cached.t) < 900000) { paint(cached.v); return; }
-    fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function(r){return r.json();})
-      .then(function(d){
-        if (d && typeof d.value === 'number') { paint(d.value); try { localStorage.setItem(KEY, JSON.stringify({v: d.value, t: Date.now()})); } catch(e) {} }
+    fetch('https://abacus.jasoncameron.dev/hit/abdallah-t-s/miyar').then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && typeof d.value === 'number') { paint(d.value); try { localStorage.setItem(KEY, JSON.stringify({ v: d.value, t: Date.now() })); } catch (e) {} }
         else paint(cached ? cached.v : null);
       })
-      .catch(function(){ paint(cached ? cached.v : null); });
+      .catch(function () { paint(cached ? cached.v : null); });
   })();
 })();
 </script>
